@@ -90,7 +90,7 @@ a {
 .identity-link {
   display: inline-block;
   white-space: nowrap;
-  cursor: pointer;
+  cursor: default;
   text-decoration: none;
 }
 
