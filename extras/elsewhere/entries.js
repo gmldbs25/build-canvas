@@ -14,7 +14,7 @@ export const mediaEntries = [
   {
     id: "demon-slayer",
     title: "귀멸의 칼날",
-    review: "정든 친구들이 매번 목숨을 걸고 싸운다, 과몰입러는 너무 사무치고 눈물난다. + 야무진 액션 작화는 봐도봐도 계속 보고싶음.",
+    review: "정든 친구들이 매번 목숨 걸고 싸운다, 과몰입러는 너무 사무치고 눈물난다. + 야무진 액션 작화는 봐도봐도 계속 보고싶음.",
     image: "https://image.tmdb.org/t/p/original/4oy1X4QDgwxmUycIxU7T2VrQkIr.jpg",
     imageSource: "https://www.themoviedb.org/tv/85937/images/posters",
     imageAlt: "귀멸의 칼날 TV 애니메이션 대표 포스터",
