@@ -19,7 +19,7 @@ Use a **Sol-orchestrated, Luna-executed** workflow.
 - Give workers a clear goal, relevant constraints, and acceptance criteria. Do not duplicate large amounts of context when the worker can read the relevant repository files directly.
 - A successful bounded worker task does not require a mandatory second review. Use the worker's final diff summary and validation results for completion unless risk, uncertainty, or failed validation warrants deeper inspection.
 - If Luna is blocked or uncertain, Sol should investigate, narrow the task, retry with stronger reasoning when useful, or handle the difficult portion directly.
-- **GPT-6.2 Astra (`astra`) — critical escalation only.** Reserve Astra for fundamental architecture decisions, high-risk compatibility changes, or structurally unresolved problems after Sol analysis.
+- **GPT-6.3 Astra (`astra`) — critical escalation only.** Reserve Astra for fundamental architecture decisions, high-risk compatibility changes, or structurally unresolved problems after Sol analysis.
 
 Escalate because reasoning difficulty requires it, not because a task feels important.
 Optimize for total work and token efficiency, not agent count.

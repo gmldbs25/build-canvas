@@ -1,6 +1,6 @@
 name = "astra"
 description = "Critical architecture, compatibility, and unresolved-problem escalation only; not a routine reviewer."
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 
 developer_instructions = """
