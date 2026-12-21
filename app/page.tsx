@@ -58,8 +58,43 @@ export default function Home() {
     <main className="canvas-page">
       <section className="identity" aria-labelledby="site-title">
         <h1 id="site-title" className="wordmark">
-          build <span className="cursor-mark" aria-hidden="true">_</span> canvas
+          <button
+            className="wordmark-trigger"
+            type="button"
+            popoverTarget="nz-poster"
+            popoverTargetAction="show"
+            aria-label="Open New Zealand South Island travel poster"
+          >
+            build <span className="cursor-mark" aria-hidden="true">_</span> canvas
+          </button>
         </h1>
+        <div
+          id="nz-poster"
+          className="poster-popover"
+          popover="auto"
+          role="dialog"
+          aria-label="New Zealand South Island travel poster"
+        >
+          <div className="poster-popover-header">
+            <p>NEW ZEALAND · SOUTH ISLAND ROAD TRIP</p>
+            <button
+              className="poster-close"
+              type="button"
+              popoverTarget="nz-poster"
+              popoverTargetAction="hide"
+              aria-label="Close travel poster"
+            >
+              Close <span aria-hidden="true">×</span>
+            </button>
+          </div>
+          <img
+            className="poster-image"
+            src="./nz-south-island-poster.webp"
+            alt="New Zealand South Island road trip poster for December 9–19, 2026, with photos of Aoraki, Lake Tekapo, Tasman Glacier, Wanaka, Queenstown, Milford Sound, a route map, and the night sky."
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
         <p className="statement">
           <a className="identity-link" href="./elsewhere/">by heeyoon. ✦</a>
         </p>

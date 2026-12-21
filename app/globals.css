@@ -55,6 +55,25 @@ a {
   transform: translateX(-0.1em);
 }
 
+.wordmark-trigger {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wordmark-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
 .cursor-mark {
   display: inline-block;
   color: var(--accent);
@@ -71,6 +90,82 @@ a {
   100% {
     opacity: 0;
   }
+}
+
+.poster-popover {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: min(calc(100vw - 1.5rem), 48rem);
+  max-height: calc(100svh - 1.5rem);
+  margin: auto;
+  padding: clamp(0.65rem, 2vw, 1.25rem);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1.5rem 5rem rgb(32 34 32 / 24%);
+}
+
+.poster-popover:popover-open {
+  display: flex;
+}
+
+.poster-popover::backdrop {
+  background: rgb(20 21 20 / 72%);
+  backdrop-filter: blur(3px);
+}
+
+.poster-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2rem;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.poster-popover-header p {
+  margin: 0;
+}
+
+.poster-close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.poster-close span {
+  color: var(--accent);
+  font-size: 1rem;
+  line-height: 0.7;
+}
+
+.poster-close:hover,
+.poster-close:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.poster-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - 5rem);
+  object-fit: contain;
 }
 
 .statement {
