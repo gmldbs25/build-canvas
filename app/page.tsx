@@ -74,8 +74,9 @@ export default function Home() {
       const ratio = image.naturalWidth / image.naturalHeight || 1;
       const w = Math.min(viewport.clientWidth, viewport.clientHeight * ratio);
       const h = w / ratio;
-      x = clamp(x, Math.max(0, (w * scale - viewport.clientWidth) / 2));
-      y = clamp(y, Math.max(0, (h * scale - viewport.clientHeight) / 2));
+      // Allow panning even when the enlarged poster is narrower than the viewport.
+      x = scale === 1 ? 0 : clamp(x, Math.max(0, (w * scale + viewport.clientWidth) / 2 - Math.min(64, w * scale / 2)));
+      y = scale === 1 ? 0 : clamp(y, Math.max(0, (h * scale + viewport.clientHeight) / 2 - Math.min(64, h * scale / 2)));
       image.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
       viewport.style.cursor = points.size && scale > 1 ? "grabbing" : scale > 1 ? "grab" : "zoom-in";
     };
@@ -96,6 +97,7 @@ export default function Home() {
     };
     const down = (e: PointerEvent) => {
       if (e.button !== 0 || points.size >= 2) return;
+      e.preventDefault();
       points.set(e.pointerId, { x: e.clientX, y: e.clientY });
       viewport.setPointerCapture(e.pointerId);
       draw();
@@ -174,7 +176,7 @@ export default function Home() {
               Close <span aria-hidden="true">×</span>
             </button>
           </div>
-          <div ref={viewportRef} style={{ display: "grid", placeItems: "center", overflow: "hidden", touchAction: "none", userSelect: "none", flex: "0 0 auto", height: "calc(100svh - 6rem)" }}>
+          <div ref={viewportRef} style={{ display: "grid", gridTemplate: "minmax(0, 1fr) / minmax(0, 1fr)", placeItems: "center", overflow: "hidden", touchAction: "none", userSelect: "none", flex: "1 1 0", minHeight: 0 }}>
           <img
             ref={imageRef}
             draggable={false}
