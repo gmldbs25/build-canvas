@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 // Keep the newest work first. Add future projects at the top with the next index.
 const works = [
   { index: "08", title: "소수의 파동, 기계가 쓴 증명", type: "RIEMANN HYPOTHESIS · LEAN FORMAL VERIFICATION", year: "2026.11", href: "./riemann-lean/" },
@@ -54,6 +58,88 @@ const works = [
 ];
 
 export default function Home() {
+  const posterRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const poster = posterRef.current;
+    const viewport = viewportRef.current;
+    const image = imageRef.current;
+    if (!poster || !viewport || !image) return;
+    let scale = 1, x = 0, y = 0;
+    const points = new Map<number, { x: number; y: number }>();
+    const clamp = (n: number, max: number) => Math.max(-max, Math.min(max, n));
+    const draw = () => {
+      const ratio = image.naturalWidth / image.naturalHeight || 1;
+      const w = Math.min(viewport.clientWidth, viewport.clientHeight * ratio);
+      const h = w / ratio;
+      x = clamp(x, Math.max(0, (w * scale - viewport.clientWidth) / 2));
+      y = clamp(y, Math.max(0, (h * scale - viewport.clientHeight) / 2));
+      image.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+      viewport.style.cursor = points.size && scale > 1 ? "grabbing" : scale > 1 ? "grab" : "zoom-in";
+    };
+    const zoom = (next: number, cx: number, cy: number, dx = 0, dy = 0) => {
+      const rect = viewport.getBoundingClientRect();
+      const px = cx - rect.left - rect.width / 2;
+      const py = cy - rect.top - rect.height / 2;
+      next = Math.max(1, Math.min(5, next));
+      x = px - (px - x) * next / scale + dx;
+      y = py - (py - y) * next / scale + dy;
+      scale = next;
+      draw();
+    };
+    const reset = () => { scale = 1; x = y = 0; points.clear(); draw(); };
+    const wheel = (e: WheelEvent) => {
+      e.preventDefault();
+      zoom(scale * Math.exp(-e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? viewport.clientHeight : 1) * 0.002), e.clientX, e.clientY);
+    };
+    const down = (e: PointerEvent) => {
+      if (e.button !== 0 || points.size >= 2) return;
+      points.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      viewport.setPointerCapture(e.pointerId);
+      draw();
+    };
+    const move = (e: PointerEvent) => {
+      const old = points.get(e.pointerId);
+      if (!old) return;
+      const other = [...points.entries()].find(([id]) => id !== e.pointerId)?.[1];
+      points.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (other) {
+        const before = Math.hypot(old.x - other.x, old.y - other.y);
+        const after = Math.hypot(e.clientX - other.x, e.clientY - other.y);
+        if (before > 0) zoom(scale * after / before, (old.x + other.x) / 2, (old.y + other.y) / 2, (e.clientX - old.x) / 2, (e.clientY - old.y) / 2);
+      } else {
+        x += e.clientX - old.x; y += e.clientY - old.y; draw();
+      }
+    };
+    const up = (e: PointerEvent) => { points.delete(e.pointerId); draw(); };
+    const double = (e: MouseEvent) => { if (scale > 1) reset(); else zoom(2.5, e.clientX, e.clientY); };
+    const observer = new ResizeObserver(draw);
+    observer.observe(viewport);
+    poster.addEventListener("toggle", reset);
+    image.addEventListener("load", draw);
+    viewport.addEventListener("wheel", wheel, { passive: false });
+    viewport.addEventListener("pointerdown", down);
+    viewport.addEventListener("pointermove", move);
+    viewport.addEventListener("pointerup", up);
+    viewport.addEventListener("pointercancel", up);
+    viewport.addEventListener("lostpointercapture", up);
+    viewport.addEventListener("dblclick", double);
+    return () => {
+      observer.disconnect();
+      poster.removeEventListener("toggle", reset);
+      image.removeEventListener("load", draw);
+      viewport.removeEventListener("wheel", wheel);
+      viewport.removeEventListener("pointerdown", down);
+      viewport.removeEventListener("pointermove", move);
+      viewport.removeEventListener("pointerup", up);
+      viewport.removeEventListener("pointercancel", up);
+      viewport.removeEventListener("lostpointercapture", up);
+      viewport.removeEventListener("dblclick", double);
+    };
+  }, []);
+
   return (
     <main className="canvas-page">
       <section className="identity" aria-labelledby="site-title">
@@ -70,6 +156,7 @@ export default function Home() {
         </h1>
         <div
           id="nz-poster"
+          ref={posterRef}
           className="poster-popover"
           popover="auto"
           role="dialog"
@@ -87,13 +174,18 @@ export default function Home() {
               Close <span aria-hidden="true">×</span>
             </button>
           </div>
+          <div ref={viewportRef} style={{ display: "grid", placeItems: "center", overflow: "hidden", touchAction: "none", userSelect: "none", flex: "0 0 auto", height: "calc(100svh - 6rem)" }}>
           <img
+            ref={imageRef}
+            draggable={false}
+            style={{ width: "100%", height: "100%", maxHeight: "none", pointerEvents: "none" }}
             className="poster-image"
             src="./nz-south-island-poster.webp"
             alt="New Zealand South Island road trip poster for December 9–19, 2026, with photos of Aoraki, Lake Tekapo, Tasman Glacier, Wanaka, Queenstown, Milford Sound, a route map, and the night sky."
             loading="lazy"
             decoding="async"
           />
+          </div>
         </div>
         <p className="statement">
           <a className="identity-link" href="./elsewhere/">by heeyoon. ✦</a>
