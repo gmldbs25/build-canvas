@@ -59,4 +59,12 @@ export const mediaEntries = [
     imageSource: "https://www.themoviedb.org/tv/31911-fullmetal-alchemist-brotherhood/images/posters",
     imageAlt: "강철의 연금술사 FULLMETAL ALCHEMIST 2009년 애니메이션 대표 포스터",
   },
+  {
+    id: "death-note",
+    title: "데스노트",
+    review: "정의의 탈을 쓴 광기.. 하락한 범죄율이 매우 현실적으로 느껴짐 - 나름 푹 빠진 인생 첫 만화(책)",
+    image: "https://image.tmdb.org/t/p/original/o6rz8BTCl2kjQtyNBH3KddRcu7T.jpg",
+    imageSource: "https://www.themoviedb.org/tv/13916-death-note/images/posters",
+    imageAlt: "데스노트 TV 애니메이션 대표 포스터",
+  },
 ];
