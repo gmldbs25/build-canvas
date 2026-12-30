@@ -71,6 +71,11 @@ node riemann-lean/v2/book/build.mjs --pages-root=dist-pages/riemann-lean
 cp share/work-08.png dist-pages/share/
 cp IMPLEMENTATION_NOTES.md dist-pages/
 
+# Work 09 uses relative media URLs in a standalone slide deck.
+mkdir -p dist-pages/live-fab
+cp projects/live-fab/{index.html,style.css,main.js} dist-pages/live-fab/
+cp -R projects/live-fab/public/media dist-pages/live-fab/
+
 node scripts/finalize-pages.mjs
 
 find dist-pages -name ".DS_Store" -delete

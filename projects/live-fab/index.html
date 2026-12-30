@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0B0F14">
+    <meta name="description" content="FAB FLOW에서 LIVE FAB으로. 2026년 11월 27일부터 12월 30일까지의 개발 기록.">
+    <title>LIVE FAB — 개발 기록</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./main.js" defer></script>
+  </head>
+  <body>
+    <main class="deck" aria-label="LIVE FAB 개발 기록">
+
+      <section class="slide hero active" data-slide="0" aria-label="01 표지">
+        <video class="hero-video" autoplay muted loop playsinline poster="./media/poster.webp" aria-label="LIVE FAB 공장 시뮬레이션 영상">
+          <source src="./media/hero-mobile.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="./media/hero.mp4" type="video/mp4">
+        </video>
+        <div class="hero-shade">
+        </div>
+        <header class="topline">
+          <a href="../" class="home-link">BUILD CANVAS <span>↗</span></a><span>ENGINEERING LOG / 2026</span>
+        </header>
+        <div class="hero-copy">
+          <p class="eyebrow">FAB FLOW → LIVE FAB</p>
+          <h1>LIVE<br><em>FAB</em></h1>
+          <p class="hero-sub">FAB FLOW에서 LIVE FAB으로 · 2026-11-27 → 12-30 개발 기록</p>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <span class="stat-label">OHT 배차율</span><strong class="cyan">87.34<span>%</span></strong>
+          </div>
+          <div>
+            <span class="stat-label">장비 가공률</span><strong class="amber">2.00<span>%</span></strong>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <span>12 BAYS · 624 TOOLS · 144 OHT</span>
+          <a href="https://fabflow-yoon.vercel.app/live" target="_blank" rel="noreferrer">LIVE FAB 열기 ↗</a>
+        </div>
+      </section>
+
+      <section class="slide" data-slide="1" aria-label="02 출발점">
+        <div class="slide-head">
+          <span class="index">02 / ORIGIN</span><span class="date">11.27 — 11.30 · 8f59c9a2 / a1068074</span>
+        </div>
+        <div class="split">
+          <div class="copy">
+            <p class="eyebrow">REAL RAIL OCCUPANCY</p>
+            <h2>Sandbox에서<br>실제 레일 점유로.</h2>
+            <p class="lead">11월 27일부터 30일까지 Real FAB 전환을 진행했다.</p>
+            <div class="arrow-flow">
+              <span>Sandbox</span><b>→</b><span class="selected">Real FAB</span>
+            </div>
+          </div>
+          <figure class="media-frame">
+            <img src="./media/frames/overview.webp" alt="12개 베이로 구성된 LIVE FAB 공장 전경">
+            <figcaption>LIVE FAB · 공장 전체 구성</figcaption>
+          </figure>
+        </div>
+        <div class="metric-strip">
+          <div>
+            <b>12</b><span>베이</span>
+          </div>
+          <div>
+            <b>624</b><span>공정 장비</span>
+          </div>
+          <div>
+            <b>674</b><span>총 설비</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-slide="2" aria-label="03 전환">
+        <div class="slide-head">
+          <span class="index">03 / ARCHITECTURE</span><span class="date">12.01 · fe94d5b9 / ae79dbc7 · D34</span>
+        </div>
+        <div class="split">
+          <div class="copy">
+            <p class="eyebrow">SIMULATION MODEL</p>
+            <h2>공유 상태에서<br>독립 실행으로.</h2>
+            <p class="lead">LIVE FAB을 대표 콘텐츠로 올리고, Experience와 Sandbox를 학습·실험 경로로 배치했다.</p>
+            <div class="switcher" role="group" aria-label="실행 구조 비교">
+              <button class="active" aria-pressed="true" data-mode="server">공통 서버 동기화</button>
+              <button aria-pressed="false" data-mode="worker">독립 Worker</button>
+            </div>
+            <p class="switch-note" aria-live="polite">서버 상태를 함께 읽고 갱신하는 실행 구조</p>
+          </div>
+          <figure class="media-frame">
+            <img src="./media/frames/approach.webp" alt="독립 Worker 구조 전환 시점의 LIVE FAB 화면">
+            <figcaption>LIVE FAB · 실행 구조 전환</figcaption>
+          </figure>
+        </div>
+        <div class="metric-strip">
+          <div>
+            <b>144</b><span>OHT 대수</span>
+          </div>
+          <div>
+            <b>6×</b><span>운전 배속</span>
+          </div>
+          <div>
+            <b>D34</b><span>구조 전환</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-slide="3" aria-label="04 물류 검증">
+        <div class="slide-head">
+          <span class="index">04 / LOGISTICS</span><span class="date">12.03 · a48ee7ea · P0E-01</span>
+        </div>
+        <div class="split">
+          <div class="copy">
+            <p class="eyebrow cyan">24H VIRTUAL RUN</p>
+            <h2>가상 24시간<br>물류 검증</h2>
+            <p class="lead">실재고를 투입해 가상 24시간을 운전했다. 관측 충돌은 없었다.</p>
+            <div class="large-number cyan">
+              0<span>건</span><small>관측 충돌</small>
+            </div>
+          </div>
+          <figure class="media-frame tall">
+            <img src="./media/frames/bay-oht.webp" alt="베이 구간을 주행하는 OHT와 FOUP">
+            <figcaption>베이 구간 · OHT 운송 관측</figcaption>
+          </figure>
+        </div>
+        <div class="metric-strip">
+          <div>
+            <b>5,000</b><span>FOUP 실재고</span>
+          </div>
+          <div>
+            <b>172,800</b><span>가상 틱 · 24시간</span>
+          </div>
+          <div>
+            <b>10,843</b><span>반송 건수</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-slide="4" aria-label="05 제조 공개 및 영상 품질">
+        <div class="slide-head">
+          <span class="index">05 / MANUFACTURING</span><span class="date">12.04 — 12.13 · 6cc243a9 / f0d29dfa / d4e3364a</span>
+        </div>
+        <div class="split">
+          <div class="copy">
+            <p class="eyebrow amber">PROCESS + CAPTURE</p>
+            <h2>제조 공개와<br>영상 품질 개선</h2>
+            <p class="lead">DDR5 공정 49/61단계, Lot당 25장. 영상 정지 비중 76%에서 오프라인 촬영으로 전환했다.</p>
+            <div class="fps">
+              <div>
+                <span>기존</span><b>24.79</b><small>FPS</small>
+              </div>
+              <i>→</i>
+              <div class="cyan">
+                <span>오프라인</span><b>59.51</b><small>FPS</small>
+              </div>
+            </div>
+            <p class="micro">18초 · 1080p60 촬영</p>
+          </div>
+          <figure class="media-frame">
+            <video autoplay muted loop playsinline poster="./media/frames/return.webp" aria-label="오프라인 촬영 영상">
+              <source src="./media/hero-mobile.mp4" type="video/mp4" media="(max-width: 900px)">
+              <source src="./media/hero.mp4" type="video/mp4">
+            </video>
+            <figcaption>오프라인 촬영 프레임 · 1080p60</figcaption>
+          </figure>
+        </div>
+        <div class="metric-strip">
+          <div>
+            <b>49/61</b><span>DDR5 공정 단계</span>
+          </div>
+          <div>
+            <b>150</b><span>WIP 상한</span>
+          </div>
+          <div>
+            <b>5,300</b><span>중립 일일 계획 · 장</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-slide="5" aria-label="06 증차 실험">
+        <div class="slide-head">
+          <span class="index">06 / EXPERIMENT 01</span><span class="date">FLEET CAPACITY · 144 ↔ 192</span>
+        </div>
+        <div class="wide-copy">
+          <p class="eyebrow cyan">MORE VEHICLES, MORE EMPTY TRAVEL</p>
+          <h2>증차 후 지연 감소와<br>유휴 이동 증가</h2>
+          <p class="lead">반송량은 늘었지만, 유휴 이동거리도 함께 증가했다. 인수 기준 미충족으로 144대를 유지.</p>
+          <div class="fleet-toggle" role="group" aria-label="차량 대수 비교">
+            <button class="active" aria-pressed="true" data-fleet="144">144대</button>
+            <button aria-pressed="false" data-fleet="192">192대</button>
+          </div>
+          <div class="chart" aria-label="144대와 192대 실험 비교">
+            <div class="chart-row">
+              <span>반송량</span>
+              <div class="track">
+                <i data-value="dispatch"></i>
+              </div>
+              <b data-label="dispatch">기준</b>
+            </div>
+            <div class="chart-row">
+              <span>p95 지연</span>
+              <div class="track">
+                <i data-value="latency"></i>
+              </div>
+              <b data-label="latency">1,399초</b>
+            </div>
+            <div class="chart-row">
+              <span>유휴 이동</span>
+              <div class="track">
+                <i data-value="empty"></i>
+              </div>
+              <b data-label="empty">210.6km</b>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-slide="6" aria-label="07 물류 제조 불균형">
+        <div class="slide-head">
+          <span class="index">07 / EXPERIMENT 02</span><span class="date">48 virtual hours · R3 at 56h</span>
+        </div>
+        <div class="wide-copy">
+          <p class="eyebrow">FLOW / PROCESS IMBALANCE</p>
+          <h2>물류·제조 불균형과<br>정비 병목.</h2>
+          <p class="lead">48 가상시간 평균. 배차율과 가공률을 같은 축에서 비교했다.</p>
+          <div class="rate-compare">
+            <div class="rate">
+              <header>
+                <span>OHT 배차율</span><strong class="cyan">87.34%</strong>
+              </header>
+              <div class="rate-track">
+                <i style="--w:87.34%"></i>
+              </div>
+            </div>
+            <div class="rate">
+              <header>
+                <span>장비 가공률</span><strong class="amber">2.00%</strong>
+              </header>
+              <div class="rate-track">
+                <i class="amber-fill" style="--w:2%"></i>
+              </div>
+            </div>
+          </div>
+          <div class="measure-grid">
+            <span class="measure-title">R3 · 56 가상시간 재자격 슬롯</span>
+            <div>
+              <small>검사행 픽업 → 하역</small><b>46.57%</b>
+            </div>
+            <div>
+              <small>양방향 배차 → 픽업</small><b>42.25%</b>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-slide="7" aria-label="08 d38 r1 결과">
+        <div class="slide-head">
+          <span class="index">08 / EXPERIMENT 03</span><span class="date">d38 / r1 · 결과 미확증</span>
+        </div>
+        <div class="uncertain">
+          <p class="eyebrow amber">LOT HANDOFF</p>
+          <h2>Lot 인계 시간 단축<br>누적 양품은 동일</h2>
+          <div class="compare-table">
+            <div class="thead">
+              <span>관측 항목</span><span>이전</span><span>변경 후</span>
+            </div>
+            <div>
+              <span>특정 Lot 인계</span><b>기준</b><b class="cyan">−4시간 48분</b>
+            </div>
+            <div>
+              <span>누적 양품</span><b>75장</b><b>75장</b>
+            </div>
+            <div>
+              <span>폐기</span><b>100장</b><b class="amber">125장</b>
+            </div>
+          </div>
+          <p class="callout">개선 효과 미확증</p>
+        </div>
+      </section>
+
+      <section class="slide" data-slide="8" aria-label="09 최적화와 근접 형상">
+        <div class="slide-head">
+          <span class="index">09 / OPTIMIZATION</span><span class="date">12.15 — 12.30 · 7945e469 / 09b4e1c2 / b65f981e / d64010c</span>
+        </div>
+        <div class="opt-head">
+          <div>
+            <p class="eyebrow">PERFORMANCE + DETAIL</p>
+            <h2>고부하 실행시간<br><span class="cyan">−35%</span></h2>
+          </div>
+          <div class="bench">
+            <span>144대 · 1,080틱</span>
+            <div>
+              <b>4.988s</b><i class="before-bar"></i>
+            </div>
+            <div class="cyan">
+              <b>3.245s</b><i class="after-bar"></i>
+            </div>
+            <small>실행시간 · 짧을수록 빠름</small>
+          </div>
+        </div>
+        <div class="gallery">
+          <button class="gallery-item" data-full="./media/qa/lot-camera.png"><img src="./media/qa/lot-camera.png" alt="Lot 카메라 추적 뷰"><span>LOT CAMERA</span></button>
+          <button class="gallery-item" data-full="./media/qa/conductor-etch-close.png"><img src="./media/qa/conductor-etch-close.png" alt="도체 식각 장비 근접 형상"><span>CONDUCTOR ETCH</span></button>
+          <button class="gallery-item" data-full="./media/qa/etch-bay.png"><img src="./media/qa/etch-bay.png" alt="식각 베이 형상"><span>ETCH BAY</span></button>
+          <button class="gallery-item" data-full="./media/qa/pvd-close.png"><img src="./media/qa/pvd-close.png" alt="PVD 장비 근접 형상"><span>PVD CLOSE</span></button>
+        </div>
+      </section>
+
+      <section class="slide final" data-slide="9" aria-label="10 현재 상태와 다음 과제">
+        <div class="slide-head">
+          <span class="index">10 / NEXT</span><span class="date">CURRENT STATE · 2026.12.30</span>
+        </div>
+        <div class="final-layout">
+          <div>
+            <p class="eyebrow cyan">LIVE FAB · CURRENT</p>
+            <h2>근접 형상과<br>카메라 추적</h2>
+            <p class="lead">12개 베이, 624대의 근접 형상. 장비에서 FOUP, OHT까지 카메라 추적 연결을 완료했다.</p>
+            <div class="next-line">
+              <span>다음 목표</span><b>장비 가공률 · 지속 양품 생산능력 개선</b>
+            </div>
+            <a class="launch" href="https://fabflow-yoon.vercel.app/live" target="_blank" rel="noreferrer">LIVE FAB 직접 이동 <span>↗</span></a>
+          </div>
+          <figure class="media-frame">
+            <picture>
+              <source media="(max-width: 900px)" srcset="./media/qa/mobile-lot-camera.png"><img src="./media/frames/overview.webp" alt="LIVE FAB 카메라 화면">
+            </picture>
+            <figcaption>12 BAYS · 624 TOOLS · CAMERA TRACE</figcaption>
+          </figure>
+        </div>
+        <footer class="end-links">
+          <a href="../">← BUILD CANVAS 홈</a><span>LIVE FAB / ENGINEERING RECORD</span>
+        </footer>
+      </section>
+    </main>
+    <nav class="deck-nav" aria-label="슬라이드 탐색">
+      <button class="nav-arrow prev" aria-label="이전 슬라이드">←</button><span class="counter"><b id="current">01</b><i>/</i>10</span>
+      <div class="progress">
+        <i id="progress"></i>
+      </div>
+      <button class="nav-arrow next" aria-label="다음 슬라이드">→</button>
+    </nav>
+    <dialog class="modal" role="dialog" aria-modal="true" aria-label="이미지 확대">
+      <button class="modal-close" aria-label="닫기">×</button><img alt="">
+    </dialog>
+  </body>
+</html>

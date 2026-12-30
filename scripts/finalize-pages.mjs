@@ -14,6 +14,7 @@ const pages = [
   { slug: "kotomachi", title: "KotoMachi를 만들며", card: "Building KotoMachi", subtitle: "A Japanese-learning RPG development journal", color: "#5b3f36", motif: "pixels" },
   { slug: "fab-flow-preview", title: "FAB FLOW", card: "FAB FLOW", subtitle: "Semiconductor logistics", color: "#284d48", motif: "rail" },
   { slug: "web-evolution", title: "The Evolution of the Web", card: "The Evolution of the Web", subtitle: "Seven eras of the Web", color: "#30425b", motif: "web" },
+  { slug: "live-fab", title: "LIVE FAB", card: "LIVE FAB", subtitle: "Semiconductor simulation development journal", color: "#0B0F14", motif: "rail" },
 ];
 const escape = value => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const motif = {
