@@ -85,7 +85,24 @@
               <button class="active" aria-pressed="true" data-mode="server">공통 서버 동기화</button>
               <button aria-pressed="false" data-mode="worker">독립 Worker</button>
             </div>
-            <p class="switch-note" aria-live="polite">서버 상태를 함께 읽고 갱신하는 실행 구조</p>
+            <div class="architecture-compare" data-selected-mode="server">
+              <div class="architecture-card" data-architecture="server">
+                <span>공통 상태 공유</span>
+                <div class="diagram shared" role="img" aria-label="실행 A와 B가 같은 서버 상태를 읽고 갱신">
+                  <b>공통 서버</b>
+                  <div class="diagram-branches" aria-hidden="true"><i></i><i></i></div>
+                  <small>실행 A</small><small>실행 B</small>
+                </div>
+              </div>
+              <div class="architecture-card" data-architecture="worker">
+                <span>독립 실행</span>
+                <div class="diagram independent" role="img" aria-label="실행 A와 B가 각각 독립 Worker를 사용">
+                  <b>Worker A</b><b>Worker B</b>
+                  <div class="diagram-branches" aria-hidden="true"><i></i><i></i></div>
+                  <small>실행 A</small><small>실행 B</small>
+                </div>
+              </div>
+            </div>
           </div>
           <figure class="media-frame">
             <img src="./media/frames/approach.webp" alt="독립 Worker 구조 전환 시점의 LIVE FAB 화면">
@@ -146,15 +163,17 @@
             <h2>제조 공개와<br>영상 품질 개선</h2>
             <p class="lead">DDR5 공정 49/61단계, Lot당 25장. 영상 정지 비중 76%에서 오프라인 촬영으로 전환했다.</p>
             <div class="fps">
-              <div>
-                <span>기존</span><b>24.79</b><small>FPS</small>
+              <div class="fps-result">
+                <span>기존</span><div class="fps-value"><b>24.79</b><small>FPS</small></div>
+                <div class="fps-track" aria-hidden="true"><i style="--w:41.66%"></i></div>
               </div>
               <i>→</i>
-              <div class="cyan">
-                <span>오프라인</span><b>59.51</b><small>FPS</small>
+              <div class="fps-result cyan">
+                <span>오프라인</span><div class="fps-value"><b>59.51</b><small>FPS</small></div>
+                <div class="fps-track" aria-hidden="true"><i style="--w:100%"></i></div>
+                <p class="micro">18초 · 1080p60 촬영</p>
               </div>
             </div>
-            <p class="micro">18초 · 1080p60 촬영</p>
           </div>
           <figure class="media-frame">
             <video autoplay muted loop playsinline poster="./media/frames/return.webp" aria-label="오프라인 촬영 영상">
@@ -181,36 +200,59 @@
         <div class="slide-head">
           <span class="index">06 / EXPERIMENT 01</span><span class="date">FLEET CAPACITY · 144 ↔ 192</span>
         </div>
-        <div class="wide-copy">
+        <div class="wide-copy fleet-comparison">
           <p class="eyebrow cyan">MORE VEHICLES, MORE EMPTY TRAVEL</p>
           <h2>증차 후 지연 감소와<br>유휴 이동 증가</h2>
-          <p class="lead">반송량은 늘었지만, 유휴 이동거리도 함께 증가했다. 인수 기준 미충족으로 144대를 유지.</p>
-          <div class="fleet-toggle" role="group" aria-label="차량 대수 비교">
-            <button class="active" aria-pressed="true" data-fleet="144">144대</button>
-            <button aria-pressed="false" data-fleet="192">192대</button>
+          <div class="fleet-summary">
+            <p class="lead">반송량은 늘었지만, 유휴 이동거리도 함께 증가했다. 인수 기준 미충족으로 144대를 유지.</p>
+            <div class="fleet-toggle" role="group" aria-label="차량 대수 비교">
+              <button class="active" aria-pressed="true" data-fleet="144">144대</button>
+              <button aria-pressed="false" data-fleet="192">192대</button>
+            </div>
           </div>
-          <div class="chart" aria-label="144대와 192대 실험 비교">
-            <div class="chart-row">
-              <span>반송량</span>
-              <div class="track">
-                <i data-value="dispatch"></i>
+          <div class="comparison-grid fleet-chart" data-selected-fleet="144" aria-label="144대와 192대 실험 비교">
+            <article class="comparison-card">
+              <h3>반송량</h3>
+              <strong class="comparison-value cyan">+9.9%</strong>
+              <div class="comparison-rows">
+                <div class="comparison-row" data-fleet-count="144">
+                  <div><span>144대</span><b>기준</b></div>
+                  <div class="rate-track" aria-hidden="true"><i style="--w:90.99%"></i></div>
+                </div>
+                <div class="comparison-row" data-fleet-count="192">
+                  <div><span>192대</span><b>+9.9%</b></div>
+                  <div class="rate-track" aria-hidden="true"><i style="--w:100%"></i></div>
+                </div>
               </div>
-              <b data-label="dispatch">기준</b>
-            </div>
-            <div class="chart-row">
-              <span>p95 지연</span>
-              <div class="track">
-                <i data-value="latency"></i>
+            </article>
+            <article class="comparison-card">
+              <h3>p95 지연</h3>
+              <strong class="comparison-value cyan">−3.6%</strong>
+              <div class="comparison-rows">
+                <div class="comparison-row" data-fleet-count="144">
+                  <div><span>144대</span><b>1,399<small>초</small></b></div>
+                  <div class="rate-track" aria-hidden="true"><i style="--w:100%"></i></div>
+                </div>
+                <div class="comparison-row" data-fleet-count="192">
+                  <div><span>192대</span><b>1,348.5<small>초</small></b></div>
+                  <div class="rate-track" aria-hidden="true"><i style="--w:96.39%"></i></div>
+                </div>
               </div>
-              <b data-label="latency">1,399초</b>
-            </div>
-            <div class="chart-row">
-              <span>유휴 이동</span>
-              <div class="track">
-                <i data-value="empty"></i>
+            </article>
+            <article class="comparison-card risk">
+              <h3>유휴 이동</h3>
+              <strong class="comparison-value amber">+50.7%</strong>
+              <div class="comparison-rows">
+                <div class="comparison-row" data-fleet-count="144">
+                  <div><span>144대</span><b>210.6<small>km</small></b></div>
+                  <div class="rate-track" aria-hidden="true"><i style="--w:66.35%"></i></div>
+                </div>
+                <div class="comparison-row" data-fleet-count="192">
+                  <div><span>192대</span><b>317.4<small>km</small></b></div>
+                  <div class="rate-track" aria-hidden="true"><i style="--w:100%"></i></div>
+                </div>
               </div>
-              <b data-label="empty">210.6km</b>
-            </div>
+            </article>
           </div>
         </div>
       </section>
@@ -245,9 +287,11 @@
             <span class="measure-title">R3 · 56 가상시간 재자격 슬롯</span>
             <div>
               <small>검사행 픽업 → 하역</small><b>46.57%</b>
+              <div class="rate-track" aria-hidden="true"><i style="--w:46.57%"></i></div>
             </div>
             <div>
               <small>양방향 배차 → 픽업</small><b>42.25%</b>
+              <div class="rate-track" aria-hidden="true"><i style="--w:42.25%"></i></div>
             </div>
           </div>
         </div>
@@ -260,25 +304,46 @@
         <div class="uncertain">
           <p class="eyebrow amber">LOT HANDOFF</p>
           <h2>Lot 인계 시간 단축<br>누적 양품은 동일</h2>
-          <div class="compare-table">
-            <div class="thead">
-              <span>관측 항목</span><span>이전</span><span>변경 후</span>
-            </div>
-            <div>
-              <span>특정 Lot 인계</span><b>기준</b><b class="cyan">−4시간 48분</b>
-            </div>
-            <div>
-              <span>누적 양품</span><b>75장</b><b>75장</b>
-            </div>
-            <div>
-              <span>폐기</span><b>100장</b><b class="amber">125장</b>
-            </div>
+          <div class="comparison-grid handoff-chart">
+            <article class="comparison-card">
+              <h3>특정 Lot 인계</h3>
+              <strong class="comparison-value cyan">−4<small>시간</small> 48<small>분</small></strong>
+              <div class="handoff-flow"><span>이전 기준</span><b aria-hidden="true">→</b><span>인계 시간 단축</span></div>
+            </article>
+            <article class="comparison-card">
+              <h3>누적 양품</h3>
+              <strong class="comparison-value">75 <small>→</small> 75<small>장</small></strong>
+              <div class="comparison-rows">
+                <div class="comparison-row">
+                  <div><span>이전</span><b>75<small>장</small></b></div>
+                  <div class="rate-track" aria-hidden="true"><i style="--w:100%"></i></div>
+                </div>
+                <div class="comparison-row">
+                  <div><span>변경 후</span><b>75<small>장</small></b></div>
+                  <div class="rate-track" aria-hidden="true"><i style="--w:100%"></i></div>
+                </div>
+              </div>
+            </article>
+            <article class="comparison-card risk">
+              <h3>폐기 <span class="metric-delta amber">+25%</span></h3>
+              <strong class="comparison-value amber">100 <small>→</small> 125<small>장</small></strong>
+              <div class="comparison-rows">
+                <div class="comparison-row">
+                  <div><span>이전</span><b>100<small>장</small></b></div>
+                  <div class="rate-track" aria-hidden="true"><i style="--w:80%"></i></div>
+                </div>
+                <div class="comparison-row">
+                  <div><span>변경 후</span><b>125<small>장</small></b></div>
+                  <div class="rate-track" aria-hidden="true"><i style="--w:100%"></i></div>
+                </div>
+              </div>
+            </article>
           </div>
           <p class="callout">개선 효과 미확증</p>
         </div>
       </section>
 
-      <section class="slide" data-slide="8" aria-label="09 최적화와 근접 형상">
+      <section class="slide optimization" data-slide="8" aria-label="09 최적화와 근접 형상">
         <div class="slide-head">
           <span class="index">09 / OPTIMIZATION</span><span class="date">12.15 — 12.30 · 7945e469 / 09b4e1c2 / b65f981e / d64010c</span>
         </div>
@@ -299,7 +364,7 @@
           </div>
         </div>
         <div class="gallery">
-          <button class="gallery-item" data-full="./media/qa/lot-camera.png"><img src="./media/qa/lot-camera.png" alt="Lot 카메라 추적 뷰"><span>LOT CAMERA</span></button>
+          <button class="gallery-item lot-camera" data-full="./media/qa/lot-camera.png"><img src="./media/qa/lot-camera.png" alt="Lot 카메라 추적 뷰"><span>LOT CAMERA</span></button>
           <button class="gallery-item" data-full="./media/qa/conductor-etch-close.png"><img src="./media/qa/conductor-etch-close.png" alt="도체 식각 장비 근접 형상"><span>CONDUCTOR ETCH</span></button>
           <button class="gallery-item" data-full="./media/qa/etch-bay.png"><img src="./media/qa/etch-bay.png" alt="식각 베이 형상"><span>ETCH BAY</span></button>
           <button class="gallery-item" data-full="./media/qa/pvd-close.png"><img src="./media/qa/pvd-close.png" alt="PVD 장비 근접 형상"><span>PVD CLOSE</span></button>
@@ -316,15 +381,19 @@
             <h2>근접 형상과<br>카메라 추적</h2>
             <p class="lead">12개 베이, 624대의 근접 형상. 장비에서 FOUP, OHT까지 카메라 추적 연결을 완료했다.</p>
             <div class="next-line">
-              <span>다음 목표</span><b>장비 가공률 · 지속 양품 생산능력 개선</b>
+              <div class="next-head">
+                <span>다음 목표</span>
+                <div class="current-metrics"><span>현재 기준</span><strong class="cyan">OHT 87.34%</strong><i aria-hidden="true">·</i><strong class="amber">가공률 2.00%</strong></div>
+              </div>
+              <b>장비 가공률 · 지속 양품 생산능력 개선</b>
             </div>
             <a class="launch" href="https://fabflow-yoon.vercel.app/live" target="_blank" rel="noreferrer">LIVE FAB 직접 이동 <span>↗</span></a>
           </div>
           <figure class="media-frame">
             <picture>
-              <source media="(max-width: 900px)" srcset="./media/qa/mobile-lot-camera.png"><img src="./media/frames/overview.webp" alt="LIVE FAB 카메라 화면">
+              <source media="(max-width: 900px)" srcset="./media/qa/mobile-lot-camera.png"><img src="./media/qa/pvd-close.png" alt="LIVE FAB 장비와 FOUP 카메라 추적 화면">
             </picture>
-            <figcaption>12 BAYS · 624 TOOLS · CAMERA TRACE</figcaption>
+            <figcaption>LIVE FAB · 장비 근접 형상 및 카메라 추적</figcaption>
           </figure>
         </div>
         <footer class="end-links">

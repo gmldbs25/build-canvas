@@ -56,29 +56,18 @@
   }
 
   const modeButtons = [...document.querySelectorAll('[data-mode]')];
-  const modeNote = document.querySelector('.switch-note');
+  const architectureCompare = document.querySelector('.architecture-compare');
   modeButtons.forEach(button => button.addEventListener('click', () => {
     select(modeButtons, button);
-    modeNote.textContent = button.dataset.mode === 'server'
-      ? '서버 상태를 함께 읽고 갱신하는 실행 구조'
-      : '시뮬레이션을 독립 Worker에서 실행하는 구조';
+    architectureCompare.dataset.selectedMode = button.dataset.mode;
   }));
 
   const fleetButtons = [...document.querySelectorAll('[data-fleet]')];
-  const fleetValues = {
-    '144': { dispatch: ['기준', 100 / 1.099], latency: ['1,399초', 100], empty: ['210.6km', 210.6 / 317.4 * 100] },
-    '192': { dispatch: ['+9.9%', 100], latency: ['1,348.5초 · −3.6%', 1348.5 / 1399 * 100], empty: ['317.4km · +50.7%', 100] }
-  };
+  const fleetChart = document.querySelector('.fleet-chart');
   fleetButtons.forEach(button => button.addEventListener('click', () => {
     select(fleetButtons, button);
-    const values = fleetValues[button.dataset.fleet];
-    Object.entries(values).forEach(([key, [label, width]]) => {
-      document.querySelector(`[data-label="${key}"]`).textContent = label;
-      document.querySelector(`[data-value="${key}"]`).style.setProperty('--w', `${width}%`);
-    });
+    fleetChart.dataset.selectedFleet = button.dataset.fleet;
   }));
-
-  fleetButtons[0].click();
 
   const modal = document.querySelector('.modal');
   const modalImage = modal.querySelector('img');
