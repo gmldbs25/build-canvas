@@ -1542,3 +1542,68 @@ h1 em {
 strong, b, .large-number, .counter {
   font-variant-numeric: tabular-nums;
 }
+
+/* Engineering context follows the existing slide copy and charts. */
+.hero-sub {
+  max-width: min(55vw, 780px);
+  line-height: 1.6;
+}
+
+.context-block p {
+  margin: 0;
+}
+
+.context-block p + p {
+  margin-top: 8px;
+}
+
+.handoff-context,.opt-context {
+  max-width: none;
+}
+
+.opt-context {
+  margin-bottom: 14px;
+}
+
+.optimization {
+  grid-template-rows: auto auto auto minmax(0,1fr);
+}
+
+.next-head {
+  display: grid;
+  justify-content: start;
+}
+
+.next-line b {
+  line-height: 1.6;
+}
+
+@media(min-width:901px) {
+  .copy .lead {
+    font-size: clamp(14px,1.18vw,18px);
+    line-height: 1.55;
+  }
+
+  .slide[data-slide="2"] .switcher,.slide[data-slide="4"] .fps {
+    margin-top: 16px;
+  }
+
+  .fleet-summary .lead {
+    max-width: none;
+  }
+
+  .wide-copy .lead,.handoff-context,.opt-context {
+    font-size: clamp(15px,1.15vw,18px);
+    line-height: 1.55;
+  }
+
+  .opt-head {
+    margin-bottom: 12px;
+  }
+}
+
+@media(max-width:900px) {
+  .hero-sub {
+    max-width: 360px;
+  }
+}

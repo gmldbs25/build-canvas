@@ -25,7 +25,7 @@
         <div class="hero-copy">
           <p class="eyebrow">FAB FLOW → LIVE FAB</p>
           <h1>LIVE<br><em>FAB</em></h1>
-          <p class="hero-sub">FAB FLOW에서 LIVE FAB으로 · 2026-11-27 → 12-30 개발 기록</p>
+          <p class="hero-sub">반도체 팹 물류 시뮬레이터(FAB FLOW)에 제조·실재고·관찰 기능을 결합해 LIVE FAB으로 전환한 1개월 개발 및 실험 기록.</p>
         </div>
         <div class="hero-stats">
           <div>
@@ -49,7 +49,7 @@
           <div class="copy">
             <p class="eyebrow">REAL RAIL OCCUPANCY</p>
             <h2>Sandbox에서<br>실제 레일 점유로.</h2>
-            <p class="lead">11월 27일부터 30일까지 Real FAB 전환을 진행했다.</p>
+            <p class="lead">병목·처리량 실험용 Sandbox를 12개 베이·624대 공정 장비(총 674대)의 Real FAB으로 확장했다. 실제 레일 점유 규칙을 적용해 차량이 같은 레일을 차지하고 대기하는 상황을 구현했다.</p>
             <div class="arrow-flow">
               <span>Sandbox</span><b>→</b><span class="selected">Real FAB</span>
             </div>
@@ -80,7 +80,7 @@
           <div class="copy">
             <p class="eyebrow">SIMULATION MODEL</p>
             <h2>공유 상태에서<br>독립 실행으로.</h2>
-            <p class="lead">LIVE FAB을 대표 콘텐츠로 올리고, Experience와 Sandbox를 학습·실험 경로로 배치했다.</p>
+            <p class="lead">같은 서버 상태를 공유하는 구조는 운영·동기화 비용이 컸다. 브라우저별 독립 Worker로 단순화해 관찰 품질을 우선했다. LIVE FAB을 대표 화면으로, Experience·Sandbox를 학습·실험용으로 배치했다.</p>
             <div class="switcher" role="group" aria-label="실행 구조 비교">
               <button class="active" aria-pressed="true" data-mode="server">공통 서버 동기화</button>
               <button aria-pressed="false" data-mode="worker">독립 Worker</button>
@@ -130,7 +130,7 @@
           <div class="copy">
             <p class="eyebrow cyan">24H VIRTUAL RUN</p>
             <h2>가상 24시간<br>물류 검증</h2>
-            <p class="lead">실재고를 투입해 가상 24시간을 운전했다. 관측 충돌은 없었다.</p>
+            <p class="lead">제조 공정 결합 전 FOUP 5,000개 실재고로 가상 24시간(172,800틱) 동안 10,843건을 반송했다. 관측 충돌 0건을 확인해 물류 엔진의 안정성을 먼저 확보했다.</p>
             <div class="large-number cyan">
               0<span>건</span><small>관측 충돌</small>
             </div>
@@ -161,7 +161,10 @@
           <div class="copy">
             <p class="eyebrow amber">PROCESS + CAPTURE</p>
             <h2>제조 공개와<br>영상 품질 개선</h2>
-            <p class="lead">DDR5 공정 49/61단계, Lot당 25장. 영상 정지 비중 76%에서 오프라인 촬영으로 전환했다.</p>
+            <div class="lead context-block">
+              <p>Native 물류에 MES 제조·품질·정비 모델, 양품 인계 원장, DDR5 소매가 연동을 추가했다. 공정 49/61단계, Lot당 25장, WIP 상한 150, 일일 계획 5,300장이다.</p>
+              <p>실시간 녹화(24.79 FPS)는 프레임 전환의 76%에서 화면이 멈춘 것처럼 찍혔다. 오프라인 프레임 단위 촬영으로 18초 1080p60(59.51 FPS) 영상을 확보했다.</p>
+            </div>
             <div class="fps">
               <div class="fps-result">
                 <span>기존</span><div class="fps-value"><b>24.79</b><small>FPS</small></div>
@@ -204,7 +207,7 @@
           <p class="eyebrow cyan">MORE VEHICLES, MORE EMPTY TRAVEL</p>
           <h2>증차 후 지연 감소와<br>유휴 이동 증가</h2>
           <div class="fleet-summary">
-            <p class="lead">반송량은 늘었지만, 유휴 이동거리도 함께 증가했다. 인수 기준 미충족으로 144대를 유지.</p>
+            <p class="lead">차량을 33% 늘려 대기를 줄이려 했지만 반송량은 +9.9%, p95 지연은 1,399→1,348.5초(−3.6%)에 그쳤다. 빈 차량의 유휴 이동은 210.6→317.4km(+50.7%)로 증가해 144대를 유지하고 제조 병목을 살피기로 했다.</p>
             <div class="fleet-toggle" role="group" aria-label="차량 대수 비교">
               <button class="active" aria-pressed="true" data-fleet="144">144대</button>
               <button aria-pressed="false" data-fleet="192">192대</button>
@@ -264,7 +267,7 @@
         <div class="wide-copy">
           <p class="eyebrow">FLOW / PROCESS IMBALANCE</p>
           <h2>물류·제조 불균형과<br>정비 병목.</h2>
-          <p class="lead">48 가상시간 평균. 배차율과 가공률을 같은 축에서 비교했다.</p>
+          <p class="lead">48 가상시간 동안 OHT는 대부분 배차(87.34%)됐지만 실제 장비 가공률은 2.00%에 머물렀다. R3(56 가상시간 재자격 슬롯)에서 검사행 픽업→하역(46.57%)과 양방향 배차→픽업(42.25%)이 겹쳐 물류와 정비의 결합 병목을 확인했다.</p>
           <div class="rate-compare">
             <div class="rate">
               <header>
@@ -304,6 +307,7 @@
         <div class="uncertain">
           <p class="eyebrow amber">LOT HANDOFF</p>
           <h2>Lot 인계 시간 단축<br>누적 양품은 동일</h2>
+          <p class="lead handoff-context">출고 준비를 앞당겨 특정 Lot 인계를 4시간 48분 단축했다. 누적 양품은 75장 그대로였고 폐기는 100→125장으로 늘었다. 단일 Lot 개선이 전체 생산량 증가로 이어지지 않아 미확증으로 기록했다.</p>
           <div class="comparison-grid handoff-chart">
             <article class="comparison-card">
               <h3>특정 Lot 인계</h3>
@@ -363,6 +367,7 @@
             <small>실행시간 · 짧을수록 빠름</small>
           </div>
         </div>
+        <p class="lead opt-context">고부하 144대·1,080틱 실행시간을 4.988→3.245초(−35%)로 단축했다. 12개 베이 624대 근접 형상과 장비 클릭→실제 FOUP·OHT 추적 카메라 연결을 더해 수치와 화면을 함께 검증할 수 있게 했다.</p>
         <div class="gallery">
           <button class="gallery-item lot-camera" data-full="./media/qa/lot-camera.png"><img src="./media/qa/lot-camera.png" alt="Lot 카메라 추적 뷰"><span>LOT CAMERA</span></button>
           <button class="gallery-item" data-full="./media/qa/conductor-etch-close.png"><img src="./media/qa/conductor-etch-close.png" alt="도체 식각 장비 근접 형상"><span>CONDUCTOR ETCH</span></button>
@@ -385,7 +390,7 @@
                 <span>다음 목표</span>
                 <div class="current-metrics"><span>현재 기준</span><strong class="cyan">OHT 87.34%</strong><i aria-hidden="true">·</i><strong class="amber">가공률 2.00%</strong></div>
               </div>
-              <b>장비 가공률 · 지속 양품 생산능력 개선</b>
+              <b>관찰·계측 기반을 갖췄다. 다음 과제는 정비·배차 결합 병목을 풀어 실제 장비 가공률과 지속 양품 생산능력을 높이는 것이다.</b>
             </div>
             <a class="launch" href="https://fabflow-yoon.vercel.app/live" target="_blank" rel="noreferrer">LIVE FAB 직접 이동 <span>↗</span></a>
           </div>
