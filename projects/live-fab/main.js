@@ -91,7 +91,7 @@
     function syncPlayback() {
       const playing = playRequested && guideIsVisible && !document.hidden;
       clearInterval(timer);
-      if (playing) timer = setInterval(() => showStep(activeStep + 1), 10000 / steps.length);
+      if (playing) timer = setInterval(() => showStep(activeStep + 1), 5000);
       play.setAttribute('aria-pressed', String(playing));
       pause.setAttribute('aria-pressed', String(!playing));
       caption.setAttribute('aria-live', playing ? 'off' : 'polite');
@@ -104,6 +104,7 @@
       setPlaying(false);
       showStep(index);
     }));
+    image.addEventListener('click', () => setPlaying(false));
     play.addEventListener('click', () => setPlaying(true));
     pause.addEventListener('click', () => setPlaying(false));
     showStep(0);
@@ -143,33 +144,38 @@
       cells.forEach((cell, index) => {
         cell.classList.toggle('calculated', index < whole);
         cell.classList.toggle('partial', index === whole);
+        cell.classList.toggle('observed', index < 12);
+        cell.classList.toggle('observed-partial', index === 12);
       });
       grid.setAttribute('aria-label', `624대 격자. 투입량 ${lots.toLocaleString('ko-KR')} Lot/가상일의 정적 작업량은 ${equipment.toFixed(2)}대, 관측 기준은 12.45대`);
     };
     volume.addEventListener('input', update);
+    volume.closest('details').addEventListener('toggle', event => {
+      if (!event.target.open) {
+        volume.value = '0';
+        update();
+      }
+    });
     update();
   }
 
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
-  tabs.forEach((tab, index) => tab.addEventListener('click', () => {
-    tabs.forEach((item, i) => {
-      const selected = i === index;
-      item.setAttribute('aria-selected', String(selected));
-      item.tabIndex = selected ? 0 : -1;
-      document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
-    });
-    requestScrollUpdate();
-  }));
-  tabs.forEach((tab, index) => tab.addEventListener('keydown', event => {
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-    event.preventDefault();
-    const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
-      : (index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-    tabs[next].focus();
-    tabs[next].click();
-  }));
+  const lotTrace = document.querySelector('.lot-trace');
+  if (lotTrace) {
+    const events = [...lotTrace.querySelectorAll('.lot-event')];
+    const detail = lotTrace.querySelector('.lot-event-detail');
+    const descriptions = [
+      '웨이퍼 25장 모두 폐기 판정을 받았다.',
+      'Lot 113의 최종 반송 요청이 기록됐다.',
+      '빈 운반차가 Lot 113으로 접근 중이었다.',
+      '실험 종료 시점까지 인계 실적에 집계되지 않았다.'
+    ];
+    events.forEach((button, index) => button.addEventListener('click', () => {
+      events.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
+      detail.textContent = descriptions[index];
+    }));
+  }
 
-  const revealTargets = [...document.querySelectorAll('.chapter-heading, .note, .frame-panel, .context-figure, .table-wrap, .calculator, .metric-pair, .experiment-grid, .timeline, .experiment-panel')];
+  const revealTargets = [...document.querySelectorAll('.chapter-heading, .note, .frame-panel, .context-figure, .table-wrap, .calculator, .metric-pair, .experiment-grid, .timeline, .lot-trace, .occupancy')];
   if ('IntersectionObserver' in window && revealTargets.length) {
     try {
       const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -190,11 +196,19 @@
     }
   } else revealTargets.forEach(target => target.classList.add('is-visible'));
 
+  const film = document.querySelector('.closing-film');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) film.pause();
+      else if (!reducedMotion.matches) film.play().catch(() => {});
+    }, { threshold: .25 }).observe(film);
+  }
+
   const heroVideo = hero.querySelector('video');
   if (!reducedMotion.matches) heroVideo.play().catch(() => {});
   reducedMotion.addEventListener?.('change', event => {
     requestScrollUpdate();
-    if (event.matches) heroVideo.pause();
+    if (event.matches) { heroVideo.pause(); film.pause(); }
     else heroVideo.play().catch(() => {});
   });
 
