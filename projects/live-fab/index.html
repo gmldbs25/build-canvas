@@ -3,418 +3,278 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B0F14">
-    <meta name="description" content="FAB FLOW에서 LIVE FAB으로. 2026년 11월 27일부터 12월 30일까지의 개발 기록.">
+    <meta name="theme-color" content="#090d11">
+    <meta name="description" content="FAB FLOW에서 LIVE FAB으로. 가상 팹에서 반송과 제조를 연결하고 실제 팹과의 차이를 조사한 개발 기록.">
     <title>LIVE FAB — 개발 기록</title>
     <link rel="stylesheet" href="./style.css">
     <script src="./main.js" defer></script>
   </head>
   <body>
-    <main class="deck" aria-label="LIVE FAB 개발 기록">
+    <div class="reading-progress" aria-hidden="true"><i></i></div>
+    <header class="masthead">
+      <a class="home-link" href="../" aria-label="Build Canvas 홈으로">BUILD CANVAS <span aria-hidden="true">↗</span></a>
+      <span class="masthead-note">ENGINEERING RECORD <i>·</i> 2026</span>
+    </header>
 
-      <section class="slide hero active" data-slide="0" aria-label="01 표지">
-        <video class="hero-video" autoplay muted loop playsinline poster="./media/poster.webp" aria-label="LIVE FAB 공장 시뮬레이션 영상">
-          <source src="./media/hero-mobile.mp4" type="video/mp4" media="(max-width: 900px)">
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <video class="hero-video" muted loop playsinline poster="./media/poster.webp" aria-label="LIVE FAB 공장 시뮬레이션 영상">
+          <source src="./media/hero-mobile.mp4" type="video/mp4" media="(max-width: 720px)">
           <source src="./media/hero.mp4" type="video/mp4">
         </video>
-        <div class="hero-shade">
-        </div>
-        <header class="topline">
-          <a href="../" class="home-link">BUILD CANVAS <span>↗</span></a><span>ENGINEERING LOG / 2026</span>
-        </header>
+        <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-copy">
-          <p class="eyebrow">FAB FLOW → LIVE FAB</p>
-          <h1>LIVE<br><em>FAB</em></h1>
-          <p class="hero-sub">반도체 팹 물류 시뮬레이터(FAB FLOW)에 제조·실재고·관찰 기능을 결합해 LIVE FAB으로 전환한 1개월 개발 및 실험 기록.</p>
+          <p class="eyebrow">FAB FLOW <span aria-hidden="true">→</span> LIVE FAB</p>
+          <h1 id="hero-title">LIVE<br><em>FAB</em></h1>
+          <p class="hero-sub">물류에서 제조까지, 가상 팹의 병목을 찾다</p>
+          <p class="hero-description">FAB FLOW에 공정과 정비를 연결했다. 운반차 대부분에 일이 배정된 동안 왜 장비의 2%만 가공 중이었을까?</p>
+          <a class="hero-cta" href="https://fabflow-yoon.vercel.app/live" target="_blank" rel="noreferrer">LIVE FAB 열기 <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="hero-stats">
-          <div>
-            <span class="stat-label">OHT 배차율</span><strong class="cyan">87.34<span>%</span></strong>
-          </div>
-          <div>
-            <span class="stat-label">장비 가공률</span><strong class="amber">2.00<span>%</span></strong>
-          </div>
+        <div class="hero-data" aria-label="LIVE FAB 48가상시간 실측">
+          <div><span>OHT 배차율</span><strong>87.34<small>%</small></strong></div>
+          <div><span>장비 가공률</span><strong class="amber">2.00<small>%</small></strong></div>
         </div>
-        <div class="hero-foot">
-          <span>12 BAYS · 624 TOOLS · 144 OHT</span>
-          <a href="https://fabflow-yoon.vercel.app/live" target="_blank" rel="noreferrer">LIVE FAB 열기 ↗</a>
-        </div>
+        <div class="hero-foot"><span>LIVE FAB <i>·</i> 48가상시간 실측</span><a href="#chapters">기록 읽기 <b aria-hidden="true">↓</b></a></div>
       </section>
 
-      <section class="slide" data-slide="1" aria-label="02 출발점">
-        <div class="slide-head">
-          <span class="index">02 / ORIGIN</span><span class="date">11.27 — 11.30 · 8f59c9a2 / a1068074</span>
-        </div>
-        <div class="split">
-          <div class="copy">
-            <p class="eyebrow">REAL RAIL OCCUPANCY</p>
-            <h2>Sandbox에서<br>실제 레일 점유로.</h2>
-            <p class="lead">병목·처리량 실험용 Sandbox를 12개 베이·624대 공정 장비(총 674대)의 Real FAB으로 확장했다. 실제 레일 점유 규칙을 적용해 차량이 같은 레일을 차지하고 대기하는 상황을 구현했다.</p>
-            <div class="arrow-flow">
-              <span>Sandbox</span><b>→</b><span class="selected">Real FAB</span>
-            </div>
-          </div>
-          <figure class="media-frame">
-            <img src="./media/frames/overview.webp" alt="12개 베이로 구성된 LIVE FAB 공장 전경">
-            <figcaption>LIVE FAB · 공장 전체 구성</figcaption>
-          </figure>
-        </div>
-        <div class="metric-strip">
-          <div>
-            <b>12</b><span>베이</span>
-          </div>
-          <div>
-            <b>624</b><span>공정 장비</span>
-          </div>
-          <div>
-            <b>674</b><span>총 설비</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="slide" data-slide="2" aria-label="03 전환">
-        <div class="slide-head">
-          <span class="index">03 / ARCHITECTURE</span><span class="date">12.01 · fe94d5b9 / ae79dbc7 · D34</span>
-        </div>
-        <div class="split">
-          <div class="copy">
-            <p class="eyebrow">SIMULATION MODEL</p>
-            <h2>공유 상태에서<br>독립 실행으로.</h2>
-            <p class="lead">같은 서버 상태를 공유하는 구조는 운영·동기화 비용이 컸다. 브라우저별 독립 Worker로 단순화해 관찰 품질을 우선했다. LIVE FAB을 대표 화면으로, Experience·Sandbox를 학습·실험용으로 배치했다.</p>
-            <div class="switcher" role="group" aria-label="실행 구조 비교">
-              <button class="active" aria-pressed="true" data-mode="server">공통 서버 동기화</button>
-              <button aria-pressed="false" data-mode="worker">독립 Worker</button>
-            </div>
-            <div class="architecture-compare" data-selected-mode="server">
-              <div class="architecture-card" data-architecture="server">
-                <span>공통 상태 공유</span>
-                <div class="diagram shared" role="img" aria-label="실행 A와 B가 같은 서버 상태를 읽고 갱신">
-                  <b>공통 서버</b>
-                  <div class="diagram-branches" aria-hidden="true"><i></i><i></i></div>
-                  <small>실행 A</small><small>실행 B</small>
-                </div>
-              </div>
-              <div class="architecture-card" data-architecture="worker">
-                <span>독립 실행</span>
-                <div class="diagram independent" role="img" aria-label="실행 A와 B가 각각 독립 Worker를 사용">
-                  <b>Worker A</b><b>Worker B</b>
-                  <div class="diagram-branches" aria-hidden="true"><i></i><i></i></div>
-                  <small>실행 A</small><small>실행 B</small>
-                </div>
-              </div>
-            </div>
-          </div>
-          <figure class="media-frame">
-            <img src="./media/frames/approach.webp" alt="독립 Worker 구조 전환 시점의 LIVE FAB 화면">
-            <figcaption>LIVE FAB · 실행 구조 전환</figcaption>
-          </figure>
-        </div>
-        <div class="metric-strip">
-          <div>
-            <b>144</b><span>OHT 대수</span>
-          </div>
-          <div>
-            <b>6×</b><span>운전 배속</span>
-          </div>
-          <div>
-            <b>D34</b><span>구조 전환</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="slide" data-slide="3" aria-label="04 물류 검증">
-        <div class="slide-head">
-          <span class="index">04 / LOGISTICS</span><span class="date">12.03 · a48ee7ea · P0E-01</span>
-        </div>
-        <div class="split">
-          <div class="copy">
-            <p class="eyebrow cyan">24H VIRTUAL RUN</p>
-            <h2>가상 24시간<br>물류 검증</h2>
-            <p class="lead">제조 공정 결합 전 FOUP 5,000개 실재고로 가상 24시간(172,800틱) 동안 10,843건을 반송했다. 관측 충돌 0건을 확인해 물류 엔진의 안정성을 먼저 확보했다.</p>
-            <div class="large-number cyan">
-              0<span>건</span><small>관측 충돌</small>
-            </div>
-          </div>
-          <figure class="media-frame tall">
-            <img src="./media/frames/bay-oht.webp" alt="베이 구간을 주행하는 OHT와 FOUP">
-            <figcaption>베이 구간 · OHT 운송 관측</figcaption>
-          </figure>
-        </div>
-        <div class="metric-strip">
-          <div>
-            <b>5,000</b><span>FOUP 실재고</span>
-          </div>
-          <div>
-            <b>172,800</b><span>가상 틱 · 24시간</span>
-          </div>
-          <div>
-            <b>10,843</b><span>반송 건수</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="slide" data-slide="4" aria-label="05 제조 공개 및 영상 품질">
-        <div class="slide-head">
-          <span class="index">05 / MANUFACTURING</span><span class="date">12.04 — 12.13 · 6cc243a9 / f0d29dfa / d4e3364a</span>
-        </div>
-        <div class="split">
-          <div class="copy">
-            <p class="eyebrow amber">PROCESS + CAPTURE</p>
-            <h2>제조 공개와<br>영상 품질 개선</h2>
-            <div class="lead context-block">
-              <p>Native 물류에 MES 제조·품질·정비 모델, 양품 인계 원장, DDR5 소매가 연동을 추가했다. 공정 49/61단계, Lot당 25장, WIP 상한 150, 일일 계획 5,300장이다.</p>
-              <p>실시간 녹화(24.79 FPS)는 프레임 전환의 76%에서 화면이 멈춘 것처럼 찍혔다. 오프라인 프레임 단위 촬영으로 18초 1080p60(59.51 FPS) 영상을 확보했다.</p>
-            </div>
-            <div class="fps">
-              <div class="fps-result">
-                <span>기존</span><div class="fps-value"><b>24.79</b><small>FPS</small></div>
-                <div class="fps-track" aria-hidden="true"><i style="--w:41.66%"></i></div>
-              </div>
-              <i>→</i>
-              <div class="fps-result cyan">
-                <span>오프라인</span><div class="fps-value"><b>59.51</b><small>FPS</small></div>
-                <div class="fps-track" aria-hidden="true"><i style="--w:100%"></i></div>
-                <p class="micro">18초 · 1080p60 촬영</p>
-              </div>
-            </div>
-          </div>
-          <figure class="media-frame">
-            <video autoplay muted loop playsinline poster="./media/frames/return.webp" aria-label="오프라인 촬영 영상">
-              <source src="./media/hero-mobile.mp4" type="video/mp4" media="(max-width: 900px)">
-              <source src="./media/hero.mp4" type="video/mp4">
-            </video>
-            <figcaption>오프라인 촬영 프레임 · 1080p60</figcaption>
-          </figure>
-        </div>
-        <div class="metric-strip">
-          <div>
-            <b>49/61</b><span>DDR5 공정 단계</span>
-          </div>
-          <div>
-            <b>150</b><span>WIP 상한</span>
-          </div>
-          <div>
-            <b>5,300</b><span>중립 일일 계획 · 장</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="slide" data-slide="5" aria-label="06 증차 실험">
-        <div class="slide-head">
-          <span class="index">06 / EXPERIMENT 01</span><span class="date">FLEET CAPACITY · 144 ↔ 192</span>
-        </div>
-        <div class="wide-copy fleet-comparison">
-          <p class="eyebrow cyan">MORE VEHICLES, MORE EMPTY TRAVEL</p>
-          <h2>증차 후 지연 감소와<br>유휴 이동 증가</h2>
-          <div class="fleet-summary">
-            <p class="lead">차량을 33% 늘려 대기를 줄이려 했지만 반송량은 +9.9%, p95 지연은 1,399→1,348.5초(−3.6%)에 그쳤다. 빈 차량의 유휴 이동은 210.6→317.4km(+50.7%)로 증가해 144대를 유지하고 제조 병목을 살피기로 했다.</p>
-            <div class="fleet-toggle" role="group" aria-label="차량 대수 비교">
-              <button class="active" aria-pressed="true" data-fleet="144">144대</button>
-              <button aria-pressed="false" data-fleet="192">192대</button>
-            </div>
-          </div>
-          <div class="comparison-grid fleet-chart" data-selected-fleet="144" aria-label="144대와 192대 실험 비교">
-            <article class="comparison-card">
-              <h3>반송량</h3>
-              <strong class="comparison-value cyan">+9.9%</strong>
-              <div class="comparison-rows">
-                <div class="comparison-row" data-fleet-count="144">
-                  <div><span>144대</span><b>기준</b></div>
-                  <div class="rate-track" aria-hidden="true"><i style="--w:90.99%"></i></div>
-                </div>
-                <div class="comparison-row" data-fleet-count="192">
-                  <div><span>192대</span><b>+9.9%</b></div>
-                  <div class="rate-track" aria-hidden="true"><i style="--w:100%"></i></div>
-                </div>
-              </div>
-            </article>
-            <article class="comparison-card">
-              <h3>p95 지연</h3>
-              <strong class="comparison-value cyan">−3.6%</strong>
-              <div class="comparison-rows">
-                <div class="comparison-row" data-fleet-count="144">
-                  <div><span>144대</span><b>1,399<small>초</small></b></div>
-                  <div class="rate-track" aria-hidden="true"><i style="--w:100%"></i></div>
-                </div>
-                <div class="comparison-row" data-fleet-count="192">
-                  <div><span>192대</span><b>1,348.5<small>초</small></b></div>
-                  <div class="rate-track" aria-hidden="true"><i style="--w:96.39%"></i></div>
-                </div>
-              </div>
-            </article>
-            <article class="comparison-card risk">
-              <h3>유휴 이동</h3>
-              <strong class="comparison-value amber">+50.7%</strong>
-              <div class="comparison-rows">
-                <div class="comparison-row" data-fleet-count="144">
-                  <div><span>144대</span><b>210.6<small>km</small></b></div>
-                  <div class="rate-track" aria-hidden="true"><i style="--w:66.35%"></i></div>
-                </div>
-                <div class="comparison-row" data-fleet-count="192">
-                  <div><span>192대</span><b>317.4<small>km</small></b></div>
-                  <div class="rate-track" aria-hidden="true"><i style="--w:100%"></i></div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="slide" data-slide="6" aria-label="07 물류 제조 불균형">
-        <div class="slide-head">
-          <span class="index">07 / EXPERIMENT 02</span><span class="date">48 virtual hours · R3 at 56h</span>
-        </div>
-        <div class="wide-copy">
-          <p class="eyebrow">FLOW / PROCESS IMBALANCE</p>
-          <h2>물류·제조 불균형과<br>정비 병목.</h2>
-          <p class="lead">48 가상시간 동안 OHT는 대부분 배차(87.34%)됐지만 실제 장비 가공률은 2.00%에 머물렀다. R3(56 가상시간 재자격 슬롯)에서 검사행 픽업→하역(46.57%)과 양방향 배차→픽업(42.25%)이 겹쳐 물류와 정비의 결합 병목을 확인했다.</p>
-          <div class="rate-compare">
-            <div class="rate">
-              <header>
-                <span>OHT 배차율</span><strong class="cyan">87.34%</strong>
+      <div class="article-layout" id="chapters">
+        <article class="story" aria-label="LIVE FAB 개발 기록">
+          <section class="chapter" id="chapter-01" data-label="방향 전환" aria-labelledby="chapter-01-title">
+            <div class="chapter-inner">
+              <header class="chapter-heading">
+                <p class="eyebrow">01 / D34 · 2026.12.12–13</p>
+                <h2 id="chapter-01-title">운반을 마친 웨이퍼는 어디로 갈까?</h2>
               </header>
-              <div class="rate-track">
-                <i style="--w:87.34%"></i>
+              <div class="prose">
+    <p>FAB FLOW에서는 천장 레일을 따라 움직이는 운반차(OHT)가 웨이퍼를 담은 용기(FOUP)를 장비까지 옮긴다. 반송을 마친 뒤에도 생산은 계속된다. 장비가 정비 중이면 누가 기다리고, 가공을 끝낸 웨이퍼 묶음(Lot)은 어느 공정으로 가야 할까?</p>
+                <p>기존에는 EXPERIENCE와 SANDBOX에서 물류를 체험하고 실험했다. Real FAB은 별도 모드였다. 12월 12~13일에는 반송 전후의 제조 상태까지 추적하는 <strong>LIVE FAB을 대표 모드로 전환</strong>했다. Experience와 Sandbox는 보존했다. 루트 <code>/</code>는 랜딩 화면을 유지하고 LIVE로 자동 이동하지 않는다.</p>
+                <h3>인계 시점에 두 시스템이 맡는 일</h3>
+                <p><strong>Native</strong>는 레일과 OHT, FOUP, 장비의 인계 지점(Port)을 관리한다. 재고가 어디에 있고 누가 예약했는지, 인계가 끝났는지는 Native 기록을 기준으로 판단한다.</p>
+                <p><strong>제조 실행 시스템(MES)</strong>은 Lot과 공정, 품질, 정비 상태를 결정한다. 용기가 도착했다는 기록과 장비가 가공을 시작했다는 기록을 구분해야 대기가 생긴 지점을 찾을 수 있다.</p>
+                <aside class="note">LIVE FAB은 가상 생산 모델이다. 실제 팹 인증 디지털 트윈이 아니다.</aside>
               </div>
             </div>
-            <div class="rate">
-              <header>
-                <span>장비 가공률</span><strong class="amber">2.00%</strong>
+            <div class="frame-gallery" aria-label="방향 전환 화면">
+              <figure class="frame-panel"><img loading="lazy" decoding="async" src="./media/frames/overview.webp" alt="LIVE FAB 전체 배치"><figcaption>가상 팹 전경과 중앙 반송 레일</figcaption></figure>
+              <figure class="frame-panel"><img loading="lazy" decoding="async" src="./media/frames/approach.webp" alt="공정 구역에 접근하는 시점"><figcaption>공정 구역으로 접근한 화면</figcaption></figure>
+            </div>
+          </section>
+
+          <section class="chapter" id="chapter-02" data-label="실제 팹과의 차이" aria-labelledby="chapter-02-title">
+            <div class="chapter-inner">
+              <header class="chapter-heading">
+                <p class="eyebrow">02 / BENCHMARKS</p>
+                <h2 id="chapter-02-title">배차율 87.34%를 어떻게 읽어야 할까?</h2>
               </header>
-              <div class="rate-track">
-                <i class="amber-fill" style="--w:2%"></i>
+              <div class="prose">
+    <p>48가상시간 동안 OHT 배차율은 87.34%였다. 이 값이 외부 연구의 목표 가동률 70%를 넘었다고 해서 운반차가 과부하 상태라고 결론 내릴 수는 없다. 연구마다 관찰한 구역과 차량 수, 시간을 집계하는 기준이 다르다.</p>
+                <h3>공개 연구에서 확인한 기준</h3>
+                <p>아래 수치는 각 논문의 조건에서 얻은 참고치다. 실제 팹 전체의 공통 운영 기준으로 쓰지 않는다.</p>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th scope="col">연구 조건</th><th scope="col">외부 학술 참고치</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row"><span class="badge" data-tone="amber">Kim et al. · 2006</span><br>Int. J. Prod. Res.</th><td>OHT 150대 이상 대형 시스템의 목표 가동률은 70% 수준이다. STDF에서 170대였던 차량 수는 재배차 적용 시 161대였다.</td></tr>
+                      <tr><th scope="row"><span class="badge" data-tone="amber">Kuhl &amp; Christopher</span><br>RIT</th><td>부하가 가장 높은 구역에서 OHT 가동률이 약 70%를 넘으면 사이클 타임 곡선의 기울기가 급격히 커졌다.</td></tr>
+                      <tr><th scope="row"><span class="badge" data-tone="amber">Jimenez et al.</span><br>WSC 2010</th><td>Lot당 웨이퍼 25장, OHT 125~150대 조건에서 가동률 56~69%, 회수(Retrieval) 133~136초, 운송(Transport) 83~85초, 사이클 타임(CT) 46.3~48.0일이었다.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h3>LIVE FAB이 모델링한 범위</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th scope="col">항목</th><th scope="col"><span class="badge">LIVE FAB · 설정</span></th><th scope="col">실제 팹과의 차이</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">구성</th><td>설비 624대(총 674대), 12 Bay, 688 Port</td><td>동일 구성의 공개 팹 수치는 저장소에 미기재</td></tr>
+                      <tr><th scope="row">반송·보관</th><td>OHT 144대, 중앙 레일 3개, FOUP 5,000개, Stocker 14대·6,000슬롯, OHB 28개</td><td>차량 수만으로 동등한 부하인지 판단할 수 없음</td></tr>
+                      <tr><th scope="row">공정 경로</th><td>DDR5-A 49단계, B 61단계. 투입 비율 75:25, Lot당 25장</td><td>압축 경로이므로 실제 팹 전체 공정 레시피와 등치 불가</td></tr>
+                      <tr><th scope="row">예방 정비(PM)</th><td>재자격 대기와 슬롯 점유를 관찰</td><td>업계 PM·정비 비율은 저장소에 미기재</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h3>관측 시간을 나눠 본 반송 실적</h3>
+                <figure class="chart">
+                  <figcaption>LIVE FAB 실측 · OHT 배차율</figcaption>
+                  <div class="chart-row"><span>Warm 1시간</span><b>93.31%</b><div class="chart-bar" style="--value: 93.310%"></div></div>
+                  <div class="chart-row"><span>48가상시간</span><b>87.34%</b><div class="chart-bar" style="--value: 87.340%"></div></div>
+                </figure>
+                <p>Warm 1시간에는 반송 541건을 기록했다. 인계 시간의 95번째 백분위수(p95)는 1,349초였다. 48가상시간에는 24,821건을 반송해 시간당 평균 517.1건을 기록했다. 인계 p95와 외부 연구의 회수·운송 시간은 측정 항목이 다르다.</p>
+                <figure class="chart">
+                  <figcaption>LIVE FAB 실측 · 48가상시간 설비 상태</figcaption>
+                  <div class="chart-row"><span>가용률</span><b>99.51%</b><div class="chart-bar" style="--value: 99.51%"></div></div>
+                  <div class="chart-row"><span>가공률</span><b>2.00%</b><div class="chart-bar" style="--value: 2%"></div></div>
+                </figure>
+                <p>설비 624대 중 실제로 가공 중인 장비는 평균 12.45대, <strong>가공률은 2.00%</strong>였다. 가공할 수 있는 상태와 실제 가공에 쓴 시간을 나눠 보면 차이가 드러난다.</p>
+                <figure class="chart">
+                  <figcaption>LIVE FAB 실측 · 1,080 tick 동안 누적한 Lot 시간의 구성</figcaption>
+                  <div class="chart-row"><span>적재 운송</span><b>60.65%</b><div class="chart-bar" style="--value: 60.650%"></div></div>
+                  <div class="chart-row"><span>공차 접근</span><b>28.64%</b><div class="chart-bar" style="--value: 28.640%"></div></div>
+                  <div class="chart-row"><span>실제 가공</span><b>9.00%</b><div class="chart-bar" style="--value: 9.000%"></div></div>
+                  <div class="chart-row"><span>기타</span><b>약 1.71%</b><div class="chart-bar" style="--value: 1.710%"></div></div>
+                </figure>
+                <p>이 짧은 구간에서 9.00%의 분모는 Lot이 보낸 시간의 합이다. 48가상시간의 장비 624대를 기준으로 산출한 가공률과 직접 비교할 수 없다.</p>
+                <h3>하루 생산량은 어디까지 확인했나</h3>
+                <p>저장소에서 처음 검토한 범위는 하루 5,000~7,000장이다. 1배속 한국 시간(KST)으로 환산한 계획은 하루 5,300장이고 미관측 구간의 추정치는 하루 5,365장이다. 두 값 모두 원본 관측 기록과 양품 원장에서 확인한 실적과 구분한다. 배차율만으로 생산능력을 판정할 수 없는 이유다.</p>
               </div>
             </div>
-          </div>
-          <div class="measure-grid">
-            <span class="measure-title">R3 · 56 가상시간 재자격 슬롯</span>
-            <div>
-              <small>검사행 픽업 → 하역</small><b>46.57%</b>
-              <div class="rate-track" aria-hidden="true"><i style="--w:46.57%"></i></div>
-            </div>
-            <div>
-              <small>양방향 배차 → 픽업</small><b>42.25%</b>
-              <div class="rate-track" aria-hidden="true"><i style="--w:42.25%"></i></div>
-            </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <section class="slide" data-slide="7" aria-label="08 d38 r1 결과">
-        <div class="slide-head">
-          <span class="index">08 / EXPERIMENT 03</span><span class="date">d38 / r1 · 결과 미확증</span>
-        </div>
-        <div class="uncertain">
-          <p class="eyebrow amber">LOT HANDOFF</p>
-          <h2>Lot 인계 시간 단축<br>누적 양품은 동일</h2>
-          <p class="lead handoff-context">출고 준비를 앞당겨 특정 Lot 인계를 4시간 48분 단축했다. 누적 양품은 75장 그대로였고 폐기는 100→125장으로 늘었다. 단일 Lot 개선이 전체 생산량 증가로 이어지지 않아 미확증으로 기록했다.</p>
-          <div class="comparison-grid handoff-chart">
-            <article class="comparison-card">
-              <h3>특정 Lot 인계</h3>
-              <strong class="comparison-value cyan">−4<small>시간</small> 48<small>분</small></strong>
-              <div class="handoff-flow"><span>이전 기준</span><b aria-hidden="true">→</b><span>인계 시간 단축</span></div>
-            </article>
-            <article class="comparison-card">
-              <h3>누적 양품</h3>
-              <strong class="comparison-value">75 <small>→</small> 75<small>장</small></strong>
-              <div class="comparison-rows">
-                <div class="comparison-row">
-                  <div><span>이전</span><b>75<small>장</small></b></div>
-                  <div class="rate-track" aria-hidden="true"><i style="--w:100%"></i></div>
-                </div>
-                <div class="comparison-row">
-                  <div><span>변경 후</span><b>75<small>장</small></b></div>
-                  <div class="rate-track" aria-hidden="true"><i style="--w:100%"></i></div>
-                </div>
+          <section class="chapter" id="chapter-03" data-label="가공률 분석" aria-labelledby="chapter-03-title">
+            <div class="chapter-inner">
+              <header class="chapter-heading">
+                <p class="eyebrow">03 / MPC-01 · MPC-02 / 2026.12.14</p>
+                <h2 id="chapter-03-title">왜 가공률이 2.00%인가?</h2>
+              </header>
+              <div class="prose">
+    <p>먼저 물류 대기가 전혀 없다고 가정하고, 하루에 투입하는 Lot을 처리할 때 장비 몇 대 분량의 가공이 필요한지 계산했다.</p>
+                <h3>MPC-01 · 압축 경로의 작업량</h3>
+                <p>49단계와 61단계 경로를 75:25로 섞으면 Lot당 필수 방문은 평균 52회다. 각 단계에서 실제로 가공하는 시간(run)의 합은 Lot당 4,666.25초다.</p>
+                <aside class="note">하루 250 Lot 투입 × 4,666.25초 ÷ 하루 86,400초 ≈ <strong>13.50대</strong></aside>
+                <figure class="chart">
+                  <figcaption>정적 용량 감사 · 하루 작업량에 해당하는 평균 장비 수</figcaption>
+                  <div class="chart-row"><span>250 starts/가상일</span><b>13.50대</b><div class="chart-bar" style="--value: 24.995%"></div></div>
+                  <div class="chart-row"><span>1,000 starts/가상일</span><b>54.01대</b><div class="chart-bar" style="--value: 100.000%"></div></div>
+                </figure>
+                <p>하루 250 Lot을 투입하면 전체 624대 중 13.50대가 계속 가공하는 정도의 일감이 생긴다. 압축한 공정 경로 자체가 2%대 가공률의 배경이다. 이 계산은 필요한 작업량을 보여 주며, 관측한 12.45대와의 차이까지 설명하지는 않는다.</p>
+                <h3>MPC-02 · 가공시간을 늘린 결과</h3>
+                <p>후보 B에서는 Lot당 가공시간을 22,588.75초로 늘렸다. 기존의 약 4.84배다. 3시간 동안 가공 중인 장비 수와 공정 완료 건수를 함께 기록했다.</p>
+                <figure class="chart">
+                  <figcaption>평균 가공 장비</figcaption>
+                  <div class="chart-row"><span>기존</span><b>1.62대</b><div class="chart-bar" style="--value: 28.929%"></div></div>
+                  <div class="chart-row"><span>후보 B</span><b>5.60대</b><div class="chart-bar" style="--value: 100.000%"></div></div>
+                </figure>
+                <figure class="chart">
+                  <figcaption>필수 공정 완료</figcaption>
+                  <div class="chart-row"><span>기존</span><b>146건</b><div class="chart-bar" style="--value: 100.000%"></div></div>
+                  <div class="chart-row"><span>후보 B</span><b>113건</b><div class="chart-bar" style="--value: 77.397%"></div></div>
+                </figure>
+                <figure class="chart">
+                  <figcaption>반송</figcaption>
+                  <div class="chart-row"><span>기존</span><b>146건</b><div class="chart-bar" style="--value: 100.000%"></div></div>
+                  <div class="chart-row"><span>후보 B</span><b>121건</b><div class="chart-bar" style="--value: 82.877%"></div></div>
+                </figure>
+                <p>장비는 더 오래 가공했지만 완료한 필수 공정과 반송은 모두 줄었다. 두 조건 모두 새로 투입한 Lot의 완주와 양품 산출은 0이었다. <strong>가공률이 올라가도 생산성이 함께 오른다고 볼 수 없다.</strong></p>
               </div>
-            </article>
-            <article class="comparison-card risk">
-              <h3>폐기 <span class="metric-delta amber">+25%</span></h3>
-              <strong class="comparison-value amber">100 <small>→</small> 125<small>장</small></strong>
-              <div class="comparison-rows">
-                <div class="comparison-row">
-                  <div><span>이전</span><b>100<small>장</small></b></div>
-                  <div class="rate-track" aria-hidden="true"><i style="--w:80%"></i></div>
-                </div>
-                <div class="comparison-row">
-                  <div><span>변경 후</span><b>125<small>장</small></b></div>
-                  <div class="rate-track" aria-hidden="true"><i style="--w:100%"></i></div>
-                </div>
-              </div>
-            </article>
-          </div>
-          <p class="callout">개선 효과 미확증</p>
-        </div>
-      </section>
+            </div>
+          </section>
 
-      <section class="slide optimization" data-slide="8" aria-label="09 최적화와 근접 형상">
-        <div class="slide-head">
-          <span class="index">09 / OPTIMIZATION</span><span class="date">12.15 — 12.30 · 7945e469 / 09b4e1c2 / b65f981e / d64010c</span>
-        </div>
-        <div class="opt-head">
-          <div>
-            <p class="eyebrow">PERFORMANCE + DETAIL</p>
-            <h2>고부하 실행시간<br><span class="cyan">−35%</span></h2>
-          </div>
-          <div class="bench">
-            <span>144대 · 1,080틱</span>
-            <div>
-              <b>4.988s</b><i class="before-bar"></i>
-            </div>
-            <div class="cyan">
-              <b>3.245s</b><i class="after-bar"></i>
-            </div>
-            <small>실행시간 · 짧을수록 빠름</small>
-          </div>
-        </div>
-        <p class="lead opt-context">고부하 144대·1,080틱 실행시간을 4.988→3.245초(−35%)로 단축했다. 12개 베이 624대 근접 형상과 장비 클릭→실제 FOUP·OHT 추적 카메라 연결을 더해 수치와 화면을 함께 검증할 수 있게 했다.</p>
-        <div class="gallery">
-          <button class="gallery-item lot-camera" data-full="./media/qa/lot-camera.png"><img src="./media/qa/lot-camera.png" alt="Lot 카메라 추적 뷰"><span>LOT CAMERA</span></button>
-          <button class="gallery-item" data-full="./media/qa/conductor-etch-close.png"><img src="./media/qa/conductor-etch-close.png" alt="도체 식각 장비 근접 형상"><span>CONDUCTOR ETCH</span></button>
-          <button class="gallery-item" data-full="./media/qa/etch-bay.png"><img src="./media/qa/etch-bay.png" alt="식각 베이 형상"><span>ETCH BAY</span></button>
-          <button class="gallery-item" data-full="./media/qa/pvd-close.png"><img src="./media/qa/pvd-close.png" alt="PVD 장비 근접 형상"><span>PVD CLOSE</span></button>
-        </div>
-      </section>
-
-      <section class="slide final" data-slide="9" aria-label="10 현재 상태와 다음 과제">
-        <div class="slide-head">
-          <span class="index">10 / NEXT</span><span class="date">CURRENT STATE · 2026.12.30</span>
-        </div>
-        <div class="final-layout">
-          <div>
-            <p class="eyebrow cyan">LIVE FAB · CURRENT</p>
-            <h2>근접 형상과<br>카메라 추적</h2>
-            <p class="lead">12개 베이, 624대의 근접 형상. 장비에서 FOUP, OHT까지 카메라 추적 연결을 완료했다.</p>
-            <div class="next-line">
-              <div class="next-head">
-                <span>다음 목표</span>
-                <div class="current-metrics"><span>현재 기준</span><strong class="cyan">OHT 87.34%</strong><i aria-hidden="true">·</i><strong class="amber">가공률 2.00%</strong></div>
+          <section class="chapter" id="chapter-04" data-label="증차 실험" aria-labelledby="chapter-04-title">
+            <div class="chapter-inner">
+              <header class="chapter-heading">
+                <p class="eyebrow">04 / D35 · D36 / 2026.12.13</p>
+                <h2 id="chapter-04-title">OHT를 192대로 늘리면 얼마나 달라질까?</h2>
+              </header>
+              <div class="prose">
+    <p>가공시간과 별개로 차량 수만 바꾼 격리 실험도 진행했다. 같은 시간에 더 많이 반송하는지, 인계가 오래 걸리는 경우에도 시간이 줄어드는지를 봤다. 사전에 정한 개선 기준은 10%였다.</p>
+                <figure class="chart">
+                  <figcaption>10시간 준비 · 30분간 반송</figcaption>
+                  <div class="chart-row"><span>144대</span><b>142건</b><div class="chart-bar" style="--value: 91.026%"></div></div>
+                  <div class="chart-row"><span>192대</span><b>156건</b><div class="chart-bar" style="--value: 100.000%"></div></div>
+                </figure>
+                <figure class="chart">
+                  <figcaption>10시간 준비 · 인계 p95</figcaption>
+                  <div class="chart-row"><span>144대</span><b>1,399초</b><div class="chart-bar" style="--value: 100.000%"></div></div>
+                  <div class="chart-row"><span>192대</span><b>1,348.5초</b><div class="chart-bar" style="--value: 96.390%"></div></div>
+                </figure>
+                <p>10시간 준비한 뒤 30분 동안 반송은 14건 늘었다. 142건을 기준으로 계산하면 10%에 조금 못 미친다. 준비 시간을 6시간으로 바꾼 후속 실험에서는 차이가 더 작았다.</p>
+                <figure class="chart">
+                  <figcaption>6시간 준비 · 후속 반송</figcaption>
+                  <div class="chart-row"><span>144대</span><b>90건</b><div class="chart-bar" style="--value: 97.826%"></div></div>
+                  <div class="chart-row"><span>192대</span><b>92건</b><div class="chart-bar" style="--value: 100.000%"></div></div>
+                </figure>
+                <figure class="chart">
+                  <figcaption>6시간 준비 · 인계 p95</figcaption>
+                  <div class="chart-row"><span>144대</span><b>1,399초</b><div class="chart-bar" style="--value: 100.000%"></div></div>
+                  <div class="chart-row"><span>192대</span><b>1,333초</b><div class="chart-bar" style="--value: 95.282%"></div></div>
+                </figure>
+                <aside class="note"><strong>D36 판정</strong>　두 실험 모두 사전 기준에 미달해 192대를 채택하지 않았다. 공개 운영점은 144대로 유지한다. 이 비교로 144대가 모든 조건에서 최적이라고 결론 내릴 수는 없다.</aside>
               </div>
-              <b>관찰·계측 기반을 갖췄다. 다음 과제는 정비·배차 결합 병목을 풀어 실제 장비 가공률과 지속 양품 생산능력을 높이는 것이다.</b>
             </div>
-            <a class="launch" href="https://fabflow-yoon.vercel.app/live" target="_blank" rel="noreferrer">LIVE FAB 직접 이동 <span>↗</span></a>
-          </div>
-          <figure class="media-frame">
-            <picture>
-              <source media="(max-width: 900px)" srcset="./media/qa/mobile-lot-camera.png"><img src="./media/qa/pvd-close.png" alt="LIVE FAB 장비와 FOUP 카메라 추적 화면">
-            </picture>
-            <figcaption>LIVE FAB · 장비 근접 형상 및 카메라 추적</figcaption>
-          </figure>
-        </div>
-        <footer class="end-links">
-          <a href="../">← BUILD CANVAS 홈</a><span>LIVE FAB / ENGINEERING RECORD</span>
-        </footer>
-      </section>
-    </main>
-    <nav class="deck-nav" aria-label="슬라이드 탐색">
-      <button class="nav-arrow prev" aria-label="이전 슬라이드">←</button><span class="counter"><b id="current">01</b><i>/</i>10</span>
-      <div class="progress">
-        <i id="progress"></i>
+            <div class="frame-gallery" aria-label="증차 실험 화면">
+              <figure class="frame-panel"><img loading="lazy" decoding="async" src="./media/frames/bay-oht.webp" alt="Bay 상부 레일과 OHT"><figcaption>장비 구역 위를 지나는 OHT</figcaption></figure>
+              <figure class="frame-panel"><img loading="lazy" decoding="async" src="./media/frames/return.webp" alt="반송 경로를 따라 돌아오는 화면"><figcaption>반송 경로와 장비 배치</figcaption></figure>
+            </div>
+          </section>
+
+          <section class="chapter" id="chapter-05" data-label="정비 대기" aria-labelledby="chapter-05-title">
+            <div class="chapter-inner">
+              <header class="chapter-heading">
+                <p class="eyebrow">05 / D38 / R3</p>
+                <h2 id="chapter-05-title">차량이 도착해도 장비가 기다리는 이유</h2>
+              </header>
+              <div class="prose">
+    <p>반송이 끝나도 정비 후 다시 가공에 투입할 수 있는지 확인하는 재자격 절차가 남는다. 정상 C2 실행에서 167~223가상시간 구간을 따로 살펴봤다.</p>
+                <figure class="chart">
+                  <figcaption>재자격 슬롯 Q4 · 관측 구간 점유율</figcaption>
+                  <div class="chart-row"><span>Q4</span><b>99.91%</b><div class="chart-bar" style="--value: 99.910%"></div></div>
+                </figure>
+                <figure class="chart">
+                  <figcaption>재자격 완료 등 입장 대기 장비</figcaption>
+                  <div class="chart-row"><span>167가상시간</span><b>47대</b><div class="chart-bar" style="--value: 69.118%"></div></div>
+                  <div class="chart-row"><span>223가상시간</span><b>68대</b><div class="chart-bar" style="--value: 100.000%"></div></div>
+                </figure>
+                <p>Q4가 거의 내내 차 있는 동안 입장을 기다리는 장비가 늘었다. 기한 보류 21건 중 15건은 <strong>BEOL_1.07</strong>에 집중됐다. 대기가 어디서 늘었는지 확인하려면 운반 기록과 재자격 입장 기록을 함께 추적해야 한다.</p>
+                <p>99.91%는 가상 모델의 특정 슬롯이 점유된 시간 비율이다. 이 값으로 실제 팹의 예방 정비 비율을 추정할 수 없다.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="chapter" id="chapter-06" data-label="영상과 렌더링" aria-labelledby="chapter-06-title">
+            <div class="chapter-inner">
+              <header class="chapter-heading">
+                <p class="eyebrow">06 / RENDERING / QA</p>
+                <h2 id="chapter-06-title">시뮬레이션과 영상의 속도를 따로 측정하다</h2>
+              </header>
+              <div class="prose">
+    <p>첫 화면의 영상은 가상 클린룸을 18초 동안 보여 준다. 프레임을 오프라인으로 촬영해 1080p60 영상을 만들었다. 영상이 얼마나 매끄럽게 재생되는지와 엔진이 계산을 끝내는 데 걸린 시간은 별도로 측정했다.</p>
+                <figure class="chart">
+                  <figcaption>영상 프레임률</figcaption>
+                  <div class="chart-row"><span>전환 전</span><b>24.79 FPS</b><div class="chart-bar" style="--value: 41.657%"></div></div>
+                  <div class="chart-row"><span>전환 후</span><b>59.51 FPS</b><div class="chart-bar" style="--value: 100.000%"></div></div>
+                </figure>
+                <figure class="chart">
+                  <figcaption>엔진 실행시간 · 약 35% 단축</figcaption>
+                  <div class="chart-row"><span>개선 전</span><b>4.988초</b><div class="chart-bar" style="--value: 100.000%"></div></div>
+                  <div class="chart-row"><span>개선 후</span><b>3.245초</b><div class="chart-bar" style="--value: 65.056%"></div></div>
+                </figure>
+                <p>촬영한 영상의 59.51 FPS만으로 실시간 화면의 성능을 알 수는 없다. 다음 QA 화면은 Lot을 따라가는 시점과 식각·증착 장비에 접근한 시점을 보여 준다. 근접 화면의 실시간 렌더링 성능은 별도 계측이 필요하다.</p>
+              </div>
+            </div>
+            <div class="frame-gallery qa-gallery" aria-label="영상과 렌더링 화면">
+              <figure class="frame-panel"><img loading="lazy" decoding="async" src="./media/qa/lot-camera.png" alt="Lot 추적 화면"><figcaption>Lot 카메라 · 반송 경로 추적</figcaption></figure>
+              <figure class="frame-panel"><img loading="lazy" decoding="async" src="./media/qa/conductor-etch-close.png" alt="도체 식각 장비 근접 화면"><figcaption>도체 식각 장비 · 근접 시점</figcaption></figure>
+              <figure class="frame-panel"><img loading="lazy" decoding="async" src="./media/qa/etch-bay.png" alt="식각 구역의 장비 배치"><figcaption>식각 Bay · 구역 시점</figcaption></figure>
+              <figure class="frame-panel"><img loading="lazy" decoding="async" src="./media/qa/pvd-close.png" alt="물리 기상 증착 장비 근접 화면"><figcaption>물리 기상 증착(PVD) 장비 · 근접 시점</figcaption></figure>
+              <figure class="frame-panel"><img loading="lazy" decoding="async" src="./media/qa/mobile-lot-camera.png" alt="모바일 화면에서 본 Lot 카메라"><figcaption>모바일 · Lot 추적 화면</figcaption></figure>
+            </div>
+          </section>
+
+          <section class="chapter" id="chapter-07" data-label="다음 연구" aria-labelledby="chapter-07-title">
+            <div class="chapter-inner">
+              <header class="chapter-heading">
+                <p class="eyebrow">07 / ROADMAP</p>
+                <h2 id="chapter-07-title">신규 Lot이 양품으로 나올 때까지</h2>
+              </header>
+              <div class="prose">
+    <p>현재 모델에서는 운반차가 자주 배차돼도 장비에 배정된 가공량이 작을 수 있다. 차량을 늘린 실험과 가공시간을 늘린 실험만으로는 하루에 양품을 얼마나 지속적으로 생산할 수 있는지 알 수 없다. 다음 검증에서는 새로 들어온 Lot을 끝까지 추적한다.</p>
+                <ol>
+                  <li><strong>대기 원인을 분해한다.</strong> 정비와 품질 판정, 입장 대기, 물류 인계 기록을 시간순으로 맞춰 각 구간이 다음 공정을 얼마나 늦췄는지 확인한다.</li>
+                  <li><strong>외부 벤치마크의 인용 목록을 통합한다.</strong> 출처마다 차량 수와 구역, 관측 시간, 지표의 분모를 기록해 비교할 수 있는 항목을 가린다.</li>
+                  <li><strong>정상 생산 준비 상태와 완주를 검증한다.</strong> 준비 구간 이후 새로 투입한 Lot을 하나의 집단으로 묶어 공정 완주 기록과 양품 원장을 대조한다.</li>
+                  <li><strong>1080p 근접 화면을 계측한다.</strong> 장비에 접근한 시점에서 실시간 렌더링 성능을 측정하고 오프라인 영상의 프레임률과 분리해 기록한다.</li>
+                </ol>
+              </div>
+            </div>
+          </section>
+        </article>
+        <nav class="chapter-nav" aria-label="기록 목차"><div class="chapter-nav-inner"><span class="nav-kicker">ON THIS PAGE</span><ol></ol></div></nav>
       </div>
-      <button class="nav-arrow next" aria-label="다음 슬라이드">→</button>
-    </nav>
-    <dialog class="modal" role="dialog" aria-modal="true" aria-label="이미지 확대">
-      <button class="modal-close" aria-label="닫기">×</button><img alt="">
-    </dialog>
+    </main>
+
+    <footer class="site-footer">
+      <a href="../">← BUILD CANVAS 홈</a>
+      <span>LIVE FAB <i>·</i> ENGINEERING RECORD</span>
+      <a href="https://fabflow-yoon.vercel.app/live" target="_blank" rel="noreferrer">LIVE FAB 열기 ↗</a>
+    </footer>
   </body>
 </html>
