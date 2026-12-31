@@ -57,25 +57,63 @@
   addEventListener('resize', requestScrollUpdate, { passive: true });
   updateScroll();
 
-  const panels = [...document.querySelectorAll('.frame-panel')];
-  if ('IntersectionObserver' in window && panels.length) {
+  const revealItems = [...document.querySelectorAll('.chapter-heading, .note, .frame-panel, .table-wrap, .chart')];
+  const countItems = [...document.querySelectorAll('.hero-data strong, .chart-row b')];
+  const countAnimations = new WeakSet();
+  function countUp(element) {
+    if (countAnimations.has(element)) return;
+    countAnimations.add(element);
+    const numberNode = [...element.childNodes].find(node => node.nodeType === Node.TEXT_NODE && /[\d]/.test(node.nodeValue));
+    if (!numberNode) return;
+    const match = numberNode.nodeValue.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);
+    if (!match || reducedMotion.matches) return;
+    const [, prefix, numeric, suffix] = match;
+    const target = Number(numeric.replaceAll(',', ''));
+    const decimals = numeric.includes('.') ? numeric.length - numeric.indexOf('.') - 1 : 0;
+    const hasGrouping = numeric.includes(',');
+    const start = performance.now();
+    const duration = 900;
+    const step = now => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = (target * eased).toFixed(decimals);
+      const formatted = hasGrouping ? Number(value).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : value;
+      numberNode.nodeValue = `${prefix}${formatted}${suffix}`;
+      if (progress < 1) requestAnimationFrame(step);
+      else numberNode.nodeValue = `${prefix}${numeric}${suffix}`;
+    };
+    numberNode.nodeValue = `${prefix}${(0).toFixed(decimals)}${suffix}`;
+    requestAnimationFrame(step);
+  }
+
+  const revealTargets = [...new Set([...revealItems, ...countItems.filter(item => !item.closest('.hero-data'))])];
+  if ('IntersectionObserver' in window && revealTargets.length) {
     try {
-      const panelObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
         if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
           entry.target.classList.add('is-visible');
-          panelObserver.unobserve(entry.target);
+          if (countItems.includes(entry.target)) countUp(entry.target);
+          revealObserver.unobserve(entry.target);
         }
-      }), { rootMargin: '250px 0px' });
-      panels.forEach(panel => {
-        if (panel.getBoundingClientRect().top <= innerHeight) panel.classList.add('is-visible');
-        else panelObserver.observe(panel);
+      }), { rootMargin: '200px 0px', threshold: 0 });
+      revealTargets.forEach(target => {
+        target.classList.add('reveal-item');
+        if (target.getBoundingClientRect().top <= innerHeight) {
+          target.classList.add('is-visible');
+          if (countItems.includes(target)) countUp(target);
+        } else revealObserver.observe(target);
       });
       document.documentElement.classList.add('js-ready');
     } catch {
       document.documentElement.classList.remove('js-ready');
-      panels.forEach(panel => panel.classList.add('is-visible'));
+      revealTargets.forEach(target => target.classList.add('is-visible'));
+      countItems.forEach(countUp);
     }
+  } else {
+    revealTargets.forEach(target => target.classList.add('is-visible'));
+    countItems.forEach(countUp);
   }
+  countItems.filter(item => item.closest('.hero-data')).forEach(countUp);
 
   const charts = [...document.querySelectorAll('.chart')];
   const animateCharts = () => charts.forEach(chart => chart.classList.add('chart-live'));
