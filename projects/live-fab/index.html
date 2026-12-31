@@ -95,9 +95,11 @@
                 </div>
                 <p>격자 한 칸은 장비 한 대다. 청록색은 관측 평균 12.45대다. 주황색 선은 하루 250묶음을 투입할 때 계산한 13.50대 분량이다. 투입량을 바꾸면 계산값만큼 갈색 칸이 늘어난다. 두 값 모두 시간 평균이어서 한 칸의 일부만 채워질 수 있다.</p>
                 <div class="equipment-grid-wrap">
-                  <div class="grid-baseline" aria-hidden="true">
-                    <i></i><span>정적 계산 13.50대</span>
-                  </div>
+                  <ul class="equipment-legend" aria-label="격자 범례">
+                    <li><i class="legend-observed" aria-hidden="true"></i><span>관측 평균 12.45대</span></li>
+                    <li><i class="legend-calculated" aria-hidden="true"></i><span>정적 계산 <span id="grid-calculated-value">13.50</span>대</span></li>
+                  </ul>
+                  <div class="grid-baseline" aria-hidden="true"><i></i></div>
                   <div class="equipment-grid" role="img" aria-label="624대 중 평균 가공 장비 12.45대, 정적 계산 기준 13.50대">
                   </div>
                 </div>
@@ -226,19 +228,19 @@
                 <p>정비를 마친 장비가 생산에 복귀하려면 재자격 검사를 거쳐야 한다. 정상 운전 56가상시간 기록에서 재자격 검사 네 자리가 모두 점유된 시간은 99.91%였다. 대기 장비 수는 47대에서 시작해 86대까지 늘었다가 68대로 끝났다.</p>
                 <figure class="timeline" aria-labelledby="timeline-caption">
                   <figcaption id="timeline-caption">재자격 검사 앞 대기 장비 · 56시간 관측</figcaption>
-                  <svg viewBox="0 0 720 190" role="img" aria-label="대기 장비는 시작 47대, 최대 86대, 종료 68대">
+                  <svg viewBox="0 0 720 190" role="img" aria-label="대기 장비 수 시계열은 47대, 67대, 86대, 82대, 71대, 68대. 시작 47대, 최대 86대, 종료 68대">
                     <line x1="55" y1="145" x2="665" y2="145"/>
-                    <polyline points="70,118 360,42 650,84"/>
+                    <polyline points="70,118 186,79 302,42 418,50 534,71 650,77"/>
                     <circle cx="70" cy="118" r="6"/>
-                    <circle cx="360" cy="42" r="6"/>
-                    <circle cx="650" cy="84" r="6"/>
+                    <circle cx="302" cy="42" r="6"/>
+                    <circle cx="650" cy="77" r="6"/>
                     <g class="timeline-values" text-anchor="middle">
                       <text x="70" y="99">47대 · 시작</text>
-                      <text x="360" y="25">86대 · 최대</text>
-                      <text x="650" y="66">68대 · 종료</text>
+                      <text x="302" y="25">86대 · 최대</text>
+                      <text x="650" y="59">68대 · 종료</text>
                     </g>
                   </svg>
-                  <div class="timeline-values-mobile">시작 47대 → 최대 86대 → 종료 68대</div>
+                  <div class="timeline-values-mobile"><strong>시작 47대</strong> → 67 → <strong>최대 86대</strong> → 82 → 71 → <strong>종료 68대</strong></div>
                 </figure>
                 <p>검사 자리를 네 개에서 다섯 개로 늘리면 장비가 더 빨리 돌아올까? 별도 실험에서 두 조건을 2가상시간 동안 비교했다.</p>
                 <table class="qualification">
@@ -266,20 +268,22 @@
                   </tbody>
                 </table>
                 <p>장비 복귀가 한 건 늘었고 폐기 인계는 25장 줄었다. 검사 자리를 늘리자 불량도 줄어든 걸까?</p>
-                <figure class="context-figure">
-                  <img src="./media/qa/mobile-lot-camera.png" alt="모바일 화면에서 Lot의 위치와 이동 상태를 추적하는 장면">
-                  <figcaption>모바일 Lot 추적 화면의 예시 · 아래 사건은 실험 기록으로 재구성했다.</figcaption>
-                </figure>
-                <div class="evidence lot-trace">
-                  <h3>Lot 113 사건 순서</h3>
-                  <div class="lot-event-controls" role="group" aria-label="Lot 113 사건 단계">
-                    <button type="button" class="lot-event" data-index="0" aria-pressed="true">01 판정 완료</button>
-                    <button type="button" class="lot-event" data-index="1" aria-pressed="false">02 반송 요청</button>
-                    <button type="button" class="lot-event" data-index="2" aria-pressed="false">03 빈차 접근</button>
-                    <button type="button" class="lot-event" data-index="3" aria-pressed="false">04 실험 종료</button>
+                <div class="lot-case-grid">
+                  <figure class="context-figure">
+                    <img src="./media/qa/mobile-lot-camera.png" alt="모바일 화면에서 Lot의 위치와 이동 상태를 추적하는 장면">
+                    <figcaption>모바일 Lot 추적 화면의 예시 · 아래 사건은 실험 기록으로 재구성했다.</figcaption>
+                  </figure>
+                  <div class="evidence lot-trace">
+                    <h3>Lot 113 사건 순서</h3>
+                    <div class="lot-event-controls" role="group" aria-label="Lot 113 사건 단계">
+                      <button type="button" class="lot-event" data-index="0" aria-pressed="true">01 판정 완료</button>
+                      <button type="button" class="lot-event" data-index="1" aria-pressed="false">02 반송 요청</button>
+                      <button type="button" class="lot-event" data-index="2" aria-pressed="false">03 빈차 접근</button>
+                      <button type="button" class="lot-event" data-index="3" aria-pressed="false">04 실험 종료</button>
+                    </div>
+                    <p class="lot-event-detail" aria-live="polite">웨이퍼 25장 모두 폐기 판정을 받았다.</p>
+                    <p>다섯 자리 조건에서 Lot 113의 25장은 이미 전량 폐기로 판정됐다. 인계까지 마쳐야 실적에 잡히므로, 이 차이는 불량 감소가 아니라 집계 시점에서 생겼다.</p>
                   </div>
-                  <p class="lot-event-detail" aria-live="polite">웨이퍼 25장 모두 폐기 판정을 받았다.</p>
-                  <p>다섯 자리 조건에서 Lot 113의 25장은 이미 전량 폐기로 판정됐다. 인계까지 마쳐야 실적에 잡히므로, 이 차이는 불량 감소가 아니라 집계 시점에서 생겼다.</p>
                 </div>
                 <p>정상 56시간 실험에서 완주한 364건의 재자격 검사 점유시간을 단계별로 나눴다.</p>
                 <figure class="occupancy" role="img" aria-label="재자격 검사 슬롯 점유시간 단계별 비중: 입장부터 검사행 발행 0.91%, 검사행과 반납행 발행부터 배차 0.05%, 검사행 배차부터 픽업 20.80%, 검사행 픽업부터 하역 46.57%, 검사 하역부터 반납행 발행 2.74%, 반납행 배차부터 픽업 21.46%, 반납행 픽업부터 슬롯 해제 7.48%">
@@ -317,33 +321,23 @@
                 <h2 id="chapter-06-title">공장은 아직도 돌아가고 있다.</h2>
               </header>
               <div class="prose">
-                <p>운반차를 48대 늘린 공장에서 Lot 351은 양품을 3.09시간 먼저 넘겼다. Lot 113은 폐기 판정과 인계 사이에 실험이 끝나 집계에서 빠졌다. 재자격 검사 자리의 점유시간 중 46.57%는 검사 장소까지 운송하는 데 쓰였다.</p>
-                <p>운반차를 늘린 효과가 더 긴 시간에도 이어질까? 생산 물량의 이동을 늦추지 않으면서 검사 장소까지 가는 시간을 줄일 수 있을까? 두 질문이 남아 공개 공장은 운반차 144대를 유지한다.</p>
-                <p>fab_flow 진행 기록 · R5에서 B04 도체 식각 장비의 근접 형상과 전체 624대 적용을 검증했다.</p>
-                <div class="frame-gallery qa-gallery">
-                  <figure class="frame-panel">
-                    <img src="./media/qa/conductor-etch-close.png" alt="도체 식각 장비의 근접 화면">
-                    <figcaption>도체 식각 장비 · 근접 시점</figcaption>
-                  </figure>
-                  <figure class="frame-panel">
-                    <img src="./media/qa/pvd-close.png" alt="물리 기상 증착 장비의 근접 화면">
-                    <figcaption>물리 기상 증착 장비 · 근접 시점</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-            <video class="closing-film" controls muted loop playsinline preload="metadata" poster="./media/poster.webp" aria-label="LIVE FAB 공장 전경 영상">
-              <source src="./media/hero.mp4" type="video/mp4">
-            </video>
-            <div class="chapter-inner">
-              <div class="prose">
-                <p><a class="hero-cta inline-cta" href="https://fabflow-yoon.vercel.app/live" target="_blank" rel="noreferrer">LIVE FAB에서 공장 둘러보기 <span aria-hidden="true">↗</span></a>
-                </p>
-                <p class="journey">Lot Journey에서 웨이퍼 한 묶음이 거쳐 온 경로를 따라갈 수 있다.</p>
-                <p>이 공장을 함께 연구한 AI 에이전트들의 이야기는 다음 기록에서 이어진다.</p>
                 <details class="evidence appendix">
                   <summary>실험 근거와 기술 부록</summary>
                   <p>내부 실험 코드는 기록을 찾기 위한 표식이다. 조건과 집계 창이 다른 실험끼리는 직접 비교하지 않는다.</p>
+                  <p>운반차를 늘린 효과가 더 긴 시간에도 이어질까? 생산 물량의 이동을 늦추지 않으면서 검사 장소까지 가는 시간을 줄일 수 있을까? 두 질문이 남아 공개 공장은 운반차 144대를 유지한다.</p>
+                  <p>Lot Journey에서 웨이퍼 한 묶음이 거쳐 온 경로를 따라갈 수 있다.</p>
+                  <h3>장비 형상 검증</h3>
+                  <p>fab_flow 진행 기록 · R5에서 B04 도체 식각 장비의 근접 형상과 전체 624대 적용을 검증했다.</p>
+                  <div class="frame-gallery qa-gallery">
+                    <figure class="frame-panel">
+                      <img src="./media/qa/conductor-etch-close.png" alt="도체 식각 장비의 근접 화면">
+                      <figcaption>도체 식각 장비 · 근접 시점</figcaption>
+                    </figure>
+                    <figure class="frame-panel">
+                      <img src="./media/qa/pvd-close.png" alt="물리 기상 증착 장비의 근접 화면">
+                      <figcaption>물리 기상 증착 장비 · 근접 시점</figcaption>
+                    </figure>
+                  </div>
                   <ul>
                     <li><a href="https://github.com/gmldbs25/fab_flow/blob/main/docs/qa/live-fab-v2/G2/README.md">G2</a> · 48가상시간, 운반차 144대, 하루 250 Lot. 인계 24,821건, 배차율 87.34%, 가공률 2.00%, 가용률 99.51%.</li>
                     <li><a href="https://github.com/gmldbs25/fab_flow/blob/main/docs/qa/live-fab-v2/maximum-production/MPC-01-CAPACITY.md">MPC-01</a> · 필수 52회 합계 4,666.25초/Lot. 250 × 4,666.25 ÷ 86,400 ≈ 13.50대.</li>
@@ -387,6 +381,17 @@
                   </div>
                   <p>개발 이력: <a href="https://github.com/gmldbs25/fab_flow/commit/a0115675">a0115675 · 공개 144대 유지</a> · <a href="https://github.com/gmldbs25/fab_flow/commit/8bdcd38b">8bdcd38b · 지속 생산능력 검증 계획</a> · <a href="https://github.com/gmldbs25/fab_flow/commit/cf84dd22">cf84dd22 · 가공시간 비교 코드</a> · <a href="https://github.com/gmldbs25/fab_flow/commit/b65f981e7f17a848849acca29d5cf4b707569758">R5 B04 진행 기록</a>.</p>
                 </details>
+                <p>운반차를 48대 늘린 공장에서 Lot 351은 양품을 3.09시간 먼저 넘겼다. Lot 113은 폐기 판정과 인계 사이에 실험이 끝나 집계에서 빠졌다. 재자격 검사 자리의 점유시간 중 46.57%는 검사 장소까지 운송하는 데 쓰였다.</p>
+              </div>
+            </div>
+            <video class="closing-film" controls muted loop playsinline preload="metadata" poster="./media/poster.webp" aria-label="LIVE FAB 공장 전경 영상">
+              <source src="./media/hero.mp4" type="video/mp4">
+            </video>
+            <div class="chapter-inner">
+              <div class="prose">
+                <p><a class="hero-cta inline-cta" href="https://fabflow-yoon.vercel.app/live" target="_blank" rel="noreferrer">LIVE FAB에서 공장 둘러보기 <span aria-hidden="true">↗</span></a>
+                </p>
+                <p>Work 10 예고 · 이 공장을 함께 연구한 AI 에이전트들의 이야기는 다음 기록에서 이어진다.</p>
               </div>
             </div>
           </section>

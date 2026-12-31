@@ -126,6 +126,7 @@
     const lotSteps = [250, 300, 350, 500, 1000, 2000];
     const output = document.querySelector('#lot-output');
     const result = document.querySelector('#calc-value');
+    const gridCalculatedValue = document.querySelector('#grid-calculated-value');
     const grid = document.querySelector('.equipment-grid');
     const cells = Array.from({ length: 624 }, () => {
       const cell = document.createElement('i');
@@ -138,6 +139,7 @@
       const equipment = lots * 4666.25 / 86400;
       output.value = `${lots.toLocaleString('ko-KR')} Lot/가상일`;
       result.textContent = `${equipment.toFixed(2)}대`;
+      gridCalculatedValue.textContent = equipment.toFixed(2);
       volume.setAttribute('aria-valuetext', `${lots.toLocaleString('ko-KR')} Lot/가상일, 계산상 평균 장비 ${equipment.toFixed(2)}대`);
       const whole = Math.floor(equipment);
       grid.style.setProperty('--fill', `${(equipment - whole) * 100}%`);
