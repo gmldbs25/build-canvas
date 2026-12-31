@@ -27,10 +27,6 @@
     }
   }
 
-  const galleries = [...document.querySelectorAll('.frame-gallery')].map(container => ({
-    container,
-    panels: [...container.querySelectorAll('.frame-panel')],
-  }));
   let current;
   const clamp = value => Math.min(1, Math.max(0, value));
   let framePending = false;
@@ -50,19 +46,6 @@
     const fraction = clamp(-heroRect.top / heroRect.height);
     hero.style.setProperty('--hero-shift', `${fraction * 7}vh`);
     hero.style.setProperty('--hero-copy-opacity', String(clamp(1 - fraction * 1.45)));
-
-    for (const { container, panels } of galleries) {
-      const rect = container.getBoundingClientRect();
-      const travel = Math.max(1, rect.height - innerHeight);
-      const position = clamp(-rect.top / travel) * (panels.length - 1);
-      panels.forEach((panel, index) => {
-        const distance = position - index;
-        // Keep the outgoing panel opaque beneath the incoming image.
-        const opacity = distance >= 1 ? 0 : clamp((distance + .8) / .6);
-        panel.style.setProperty('--panel-opacity', String(opacity));
-        panel.style.setProperty('--panel-scale', String(1 + .035 * clamp(distance + .5)));
-      });
-    }
   }
   function requestScrollUpdate() {
     if (!framePending) {
@@ -73,6 +56,26 @@
   addEventListener('scroll', requestScrollUpdate, { passive: true });
   addEventListener('resize', requestScrollUpdate, { passive: true });
   updateScroll();
+
+  const panels = [...document.querySelectorAll('.frame-panel')];
+  if ('IntersectionObserver' in window && panels.length) {
+    try {
+      const panelObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          entry.target.classList.add('is-visible');
+          panelObserver.unobserve(entry.target);
+        }
+      }), { rootMargin: '250px 0px' });
+      panels.forEach(panel => {
+        if (panel.getBoundingClientRect().top <= innerHeight) panel.classList.add('is-visible');
+        else panelObserver.observe(panel);
+      });
+      document.documentElement.classList.add('js-ready');
+    } catch {
+      document.documentElement.classList.remove('js-ready');
+      panels.forEach(panel => panel.classList.add('is-visible'));
+    }
+  }
 
   const charts = [...document.querySelectorAll('.chart')];
   const animateCharts = () => charts.forEach(chart => chart.classList.add('chart-live'));
